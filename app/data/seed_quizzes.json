@@ -1,0 +1,1592 @@
+[
+  {
+    "code": "canh-giac-lua-dao",
+    "title": "Nhận diện lừa đảo",
+    "category": "Phishing • giả mạo • social engineering",
+    "description": "Mỗi lựa chọn là một dấu hiệu cần nhận biết trước khi kẻ gian lấy cắp thông tin hoặc tiền.",
+    "questions": [
+      {
+        "question": "Email thông báo khóa tài khoản ngân hàng",
+        "context": "Bạn nhận email từ 'support@vietcombank-verify-security.com' báo tài khoản sẽ bị khóa sau 2 giờ nếu không bấm vào liên kết để xác thực mật khẩu và mã OTP.",
+        "choices": [
+          "Chuyển tiếp email này vào nhóm chat công ty để mọi người cùng bấm thử xem sao.",
+          "Bấm ngay vào liên kết và nhập mật khẩu cùng mã OTP để tránh bị khóa.",
+          "Kiểm tra kỹ địa chỉ người gửi, xóa email và tự mở ứng dụng ngân hàng chính thức để kiểm tra.",
+          "Trả lời lại email để hỏi nhân viên ngân hàng xem thông báo này có thật không."
+        ],
+        "correct_index": 2,
+        "explanation": "Chính xác! Luôn truy cập qua ứng dụng hoặc website chính thức thay vì bấm link lạ.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Đồng nghiệp cũng nhận liên kết giả và có thể vô tình gửi thông tin ngân hàng của họ.",
+            "risk_points": 55
+          },
+          {
+            "consequence": "Mật khẩu và mã OTP có thể đến tay kẻ mạo danh, khiến giao dịch trái phép xảy ra.",
+            "risk_points": 100
+          },
+          {
+            "consequence": "Bạn kiểm tra được tình trạng tài khoản qua ứng dụng chính thức mà không gửi thông tin cho người lạ.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Người gửi biết email có người sử dụng và có thể tiếp tục gây áp lực bằng tin nhắn khác.",
+            "risk_points": 25
+          }
+        ]
+      },
+      {
+        "question": "Cuộc gọi giả danh cán bộ Công an điều tra",
+        "context": "Một số lạ gọi đến tự xưng là Công an, thông báo bạn liên quan đến đường dây rửa tiền và yêu cầu cài ứng dụng 'DichVuCong_BoCongAn.apk' ngoài Google Play để xác minh.",
+        "choices": [
+          "Cúp máy ngay lập tức, tuyệt đối không cài file lạ và báo cáo cho cơ quan công an địa phương.",
+          "Đọc số CCCD và số tài khoản ngân hàng qua điện thoại để họ kiểm tra giúp cho nhanh.",
+          "Tải file .apk về máy tính trước để mở thử xem bên trong có gì.",
+          "Lo sợ, tải file .apk về cài đặt và cấp quyền Trợ năng (Accessibility) theo hướng dẫn."
+        ],
+        "correct_index": 0,
+        "explanation": "Xuất sắc! Cơ quan nhà nước không làm việc qua điện thoại và không bao giờ yêu cầu cài file APK.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Bạn chấm dứt cuộc gọi, giữ thiết bị an toàn và báo được số gọi đáng ngờ.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Thông tin định danh và ngân hàng có thể bị dùng để mạo danh bạn trong các lần liên hệ sau.",
+            "risk_points": 65
+          },
+          {
+            "consequence": "Tệp chưa rõ nguồn đã nằm trên máy, dễ bị bạn hoặc người khác mở nhầm sau đó.",
+            "risk_points": 45
+          },
+          {
+            "consequence": "Ứng dụng đáng ngờ có thể quan sát màn hình và thao tác trên điện thoại với quyền đã được cấp.",
+            "risk_points": 100
+          }
+        ]
+      },
+      {
+        "question": "Tin nhắn mượn tiền từ tài khoản Facebook người thân",
+        "context": "Tài khoản Facebook của người thân nhắn tin hỏi mượn gấp 5 triệu đồng và gửi số tài khoản ngân hàng mang tên một người lạ.",
+        "choices": [
+          "Chuyển khoản ngay vì nghĩ người thân đang gặp chuyện khẩn cấp.",
+          "Gọi điện thoại trực tiếp qua số di động (không gọi qua Messenger) để xác nhận giọng nói.",
+          "Nhắn tin hỏi lại trên chính khung chat Messenger đó: 'Có đúng là bạn không?'.",
+          "Chuyển trước 1 triệu đồng xem họ có nhận được không rồi mới chuyển tiếp."
+        ],
+        "correct_index": 1,
+        "explanation": "Chính xác! Xác minh qua cuộc gọi di động truyền thống là cách chắc chắn nhất.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Bạn có thể chuyển cả khoản tiền cho kẻ đang kiểm soát tài khoản nhắn tin.",
+            "risk_points": 95
+          },
+          {
+            "consequence": "Cuộc gọi qua số quen thuộc cho bạn cơ hội hỏi trực tiếp trước khi chuyển tiền.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Người đang kiểm soát cuộc trò chuyện có thể tự nhận là người thân của bạn một lần nữa.",
+            "risk_points": 35
+          },
+          {
+            "consequence": "Bạn vẫn có thể mất khoản chuyển thử, và việc tiền đến nơi không xác minh được danh tính người nhận.",
+            "risk_points": 70
+          }
+        ]
+      },
+      {
+        "question": "Tin nhắn SMS brandname giả mạo thông báo trúng thưởng / phạt nguội",
+        "context": "Bạn nhận tin nhắn SMS nằm chung luồng tin nhắn ngân hàng với nội dung: 'Ban co bien ban phat nguoi, truy cap http://csgt-vn-tra-cuu.xyz de xem chi tiet'.",
+        "choices": [
+          "Nhập biển số xe và số thẻ ngân hàng lên trang web đó để nộp phạt cho nhanh.",
+          "Gửi tin nhắn SMS phản hồi lại số điện thoại đó để chửi kẻ lừa đảo.",
+          "Bấm ngay vào đường link vì thấy tin nhắn nằm chung mục với tin nhắn thật.",
+          "Không bấm link, tự mở trình duyệt truy cập cổng thông tin chính thức của Cục CSGT (.gov.vn)."
+        ],
+        "correct_index": 3,
+        "explanation": "Chính xác! Trang web cơ quan nhà nước Việt Nam luôn dùng tên miền '.gov.vn'.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Thông tin thẻ có thể bị thu thập để thực hiện giao dịch trái phép.",
+            "risk_points": 98
+          },
+          {
+            "consequence": "Tin nhắn phản hồi cho người gửi biết số điện thoại của bạn đang hoạt động.",
+            "risk_points": 22
+          },
+          {
+            "consequence": "Trang giả có thể mở ra biểu mẫu đánh cắp thông tin dù SMS nằm cạnh tin nhắn hợp lệ.",
+            "risk_points": 48
+          },
+          {
+            "consequence": "Bạn xem được thông tin phạt nguội trên kênh đã xác minh mà không đưa dữ liệu thẻ cho trang lạ.",
+            "risk_points": 0
+          }
+        ]
+      },
+      {
+        "question": "Nhân viên 'Bộ phận IT' gọi điện xin mật khẩu để nâng cấp hệ thống",
+        "context": "Có người gọi tới bàn làm việc tự xưng là nhân viên IT mới, nói cần mật khẩu đăng nhập máy tính của bạn để cài phần mềm từ xa.",
+        "choices": [
+          "Từ chối cung cấp mật khẩu, yêu cầu họ tạo phiếu hỗ trợ (Ticket) chính thức và xác minh lại với trưởng phòng IT.",
+          "Nhắn tin mật khẩu qua Zalo cho họ thay vì đọc qua điện thoại cho đỡ bị nghe lén.",
+          "Đổi mật khẩu thành '123456' rồi đưa cho họ dùng tạm.",
+          "Đọc ngay mật khẩu cho họ vì nghĩ nhân viên IT có quyền biết mật khẩu mọi người."
+        ],
+        "correct_index": 0,
+        "explanation": "Chính xác! Đây là kỹ thuật mạo danh nội bộ (Pretexting) rất phổ biến của tin tặc.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Phiếu hỗ trợ và người phụ trách xác nhận được yêu cầu trong khi mật khẩu của bạn vẫn được giữ kín.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Người mạo danh nhận được mật khẩu, còn nội dung chat có thể lưu lại hoặc bị chuyển tiếp.",
+            "risk_points": 91
+          },
+          {
+            "consequence": "Bạn vừa tạo mật khẩu dễ đoán vừa giao nó cho người chưa được xác minh.",
+            "risk_points": 96
+          },
+          {
+            "consequence": "Người gọi có thể đăng nhập dưới tên bạn và tiếp cận dữ liệu công việc.",
+            "risk_points": 88
+          }
+        ]
+      },
+      {
+        "question": "Cuộc gọi video từ 'Sếp' yêu cầu chuyển tiền gấp",
+        "context": "Bạn nhận cuộc gọi video ngắn (hình ảnh hơi mờ, giật lag) từ tài khoản của Giám đốc yêu cầu chuyển khoản gấp cho hợp đồng mật và dặn không được nói với ai.",
+        "choices": [
+          "Nhắn tin hỏi lại trên chính ứng dụng vừa gọi video để xác nhận.",
+          "Chuyển trước 50% số tiền để giữ uy tín với Sếp.",
+          "Chuyển tiền ngay theo quy trình khẩn cấp vì đã nhìn thấy khuôn mặt Giám đốc trên video.",
+          "Tuân thủ quy trình phê duyệt tài chính của công ty, gọi lại qua số nội bộ/di động để xác nhận chéo."
+        ],
+        "correct_index": 3,
+        "explanation": "Xuất sắc! Không một lệnh chuyển tiền nào được phép bỏ qua quy trình xác minh đa bước.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Cùng tài khoản gọi video có thể trả lời tin nhắn và tiếp tục giả làm giám đốc.",
+            "risk_points": 37
+          },
+          {
+            "consequence": "Công ty có thể mất số tiền đã chuyển dù bạn chỉ gửi một phần.",
+            "risk_points": 82
+          },
+          {
+            "consequence": "Toàn bộ khoản chuyển có thể đến tài khoản gian lận trước khi công ty xác minh yêu cầu.",
+            "risk_points": 100
+          },
+          {
+            "consequence": "Kênh liên hệ độc lập và quy trình phê duyệt giúp xác minh lệnh trước khi tiền rời tài khoản.",
+            "risk_points": 0
+          }
+        ]
+      },
+      {
+        "question": "Tin nhắn tuyển dụng việc nhẹ lương cao làm nhiệm vụ online",
+        "context": "Một người tự xưng là nhân sự sàn thương mại điện tử mời bạn làm cộng tác viên tại nhà: chỉ cần bấm thích sản phẩm và chuyển tiền nạp nhiệm vụ để nhận hoa hồng 20%.",
+        "choices": [
+          "Nhận diện đây là kịch bản lừa đảo đa cấp/nhiệm vụ, chặn liên hệ và tuyệt đối không chuyển tiền.",
+          "Tải ứng dụng đầu tư riêng do họ gửi link để rút tiền hoa hồng.",
+          "Cung cấp ảnh chụp hai mặt CCCD và ảnh chân dung để họ 'tạo hồ sơ nhận lương'.",
+          "Chuyển thử số tiền nhỏ làm nhiệm vụ đầu tiên vì thấy họ trả hoa hồng thật."
+        ],
+        "correct_index": 0,
+        "explanation": "Tỉnh táo! Không có công việc hợp pháp nào yêu cầu người lao động phải nạp tiền trước để nhận lương.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Bạn dừng liên hệ trước khi giao tiền hoặc dữ liệu cho bên tuyển dụng giả.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Ứng dụng chưa rõ nguồn có thể thu thập thông tin hoặc dẫn bạn tới yêu cầu nạp thêm tiền.",
+            "risk_points": 75
+          },
+          {
+            "consequence": "Ảnh giấy tờ và ảnh chân dung có thể bị dùng để mạo danh bạn.",
+            "risk_points": 90
+          },
+          {
+            "consequence": "Bạn có thể mất khoản nạp đầu tiên và bị thúc nạp thêm để lấy lại tiền.",
+            "risk_points": 65
+          }
+        ]
+      },
+      {
+        "question": "Bạn nhận được email yêu cầu đổi mật khẩu trong 15 phút, đường dẫn có tên miền gần giống trang trường. Bạn nên làm gì?",
+        "context": "",
+        "choices": [
+          "Bấm link và đăng nhập để tránh bị khóa",
+          "Tự mở trang chính thức qua bookmark hoặc nhập địa chỉ quen thuộc rồi kiểm tra thông báo",
+          "Chuyển tiếp email cho bạn bè bấm thử",
+          "Trả lời email và gửi mã xác minh"
+        ],
+        "correct_index": 1,
+        "explanation": "Không dùng đường dẫn trong email đáng ngờ. Hãy tự truy cập kênh chính thức và báo cáo email giả mạo.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Trang giả có thể nhận mật khẩu và truy cập tài khoản trường dưới tên bạn.",
+            "risk_points": 95
+          },
+          {
+            "consequence": "Bạn xác minh thông báo từ trang quen thuộc mà không nhập thông tin trên liên kết trong email.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Liên kết đáng ngờ tới được nhiều người hơn và có thể khiến bạn bè lộ tài khoản.",
+            "risk_points": 56
+          },
+          {
+            "consequence": "Mã xác minh có thể giúp kẻ mạo danh hoàn tất lần đăng nhập đang thực hiện.",
+            "risk_points": 90
+          }
+        ]
+      },
+      {
+        "question": "Một người tự xưng là nhân viên giao hàng yêu cầu bạn đọc mã OTP để xác nhận đơn. Cách xử lý đúng là gì?",
+        "context": "",
+        "choices": [
+          "Đọc OTP nếu họ biết tên và địa chỉ của bạn",
+          "Gửi ảnh màn hình tin nhắn OTP",
+          "Từ chối cung cấp OTP và liên hệ đơn vị giao hàng qua ứng dụng hoặc hotline chính thức",
+          "Đọc nửa mã OTP để kiểm tra"
+        ],
+        "correct_index": 2,
+        "explanation": "OTP là thông tin xác thực cá nhân. Nhân viên giao hàng không cần mã OTP ngân hàng hoặc mã đăng nhập của bạn.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Người gọi có thể dùng mã còn hiệu lực để xác nhận một thao tác dưới tên bạn.",
+            "risk_points": 95
+          },
+          {
+            "consequence": "Ảnh chụp có thể để lộ toàn bộ mã cùng thông tin về giao dịch hoặc dịch vụ liên quan.",
+            "risk_points": 98
+          },
+          {
+            "consequence": "Bạn xác minh được đơn hàng qua kênh chính thức và giữ kín mã xác thực.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Người gọi có được một phần mã và có thể tiếp tục dụ bạn đọc phần còn lại.",
+            "risk_points": 35
+          }
+        ]
+      },
+      {
+        "question": "Bạn bè nhắn qua mạng xã hội xin vay tiền gấp và yêu cầu chuyển vào tài khoản lạ. Bước xác minh tốt nhất là gì?",
+        "context": "",
+        "choices": [
+          "Gọi trực tiếp bằng số điện thoại đã lưu để xác nhận",
+          "Nhắn lại hỏi ngày sinh",
+          "Chuyển một khoản nhỏ trước",
+          "Đăng công khai số tài khoản để hỏi mọi người"
+        ],
+        "correct_index": 0,
+        "explanation": "Tài khoản mạng xã hội có thể bị chiếm quyền. Xác minh qua một kênh độc lập đã biết trước khi chuyển tiền.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Bạn xác minh được yêu cầu qua số đã lưu trước khi cân nhắc chuyển tiền.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Ngày sinh có thể là thông tin công khai hoặc đã xuất hiện trong lịch sử chat.",
+            "risk_points": 35
+          },
+          {
+            "consequence": "Khoản chuyển nhỏ vẫn có thể thất thoát và không xác minh được ai đang nhắn tin.",
+            "risk_points": 70
+          },
+          {
+            "consequence": "Việc công khai số tài khoản có thể làm lộ thông tin của người khác mà vẫn không xác nhận được danh tính.",
+            "risk_points": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "tai-khoan-xac-thuc",
+    "title": "Tài khoản & xác thực",
+    "category": "Mật khẩu • MFA • quyền ứng dụng",
+    "description": "Rèn thói quen bảo vệ danh tính số và những lớp xác thực quan trọng.",
+    "questions": [
+      {
+        "question": "Sử dụng lại mật khẩu cho nhiều tài khoản",
+        "context": "Bạn vừa được cấp tài khoản hệ thống nội bộ công ty. Để dễ nhớ, bạn định dùng lại mật khẩu đang sử dụng cho Facebook và Gmail cá nhân.",
+        "choices": [
+          "Dùng chung một mật khẩu cho tất cả tài khoản để khỏi phải ghi nhớ nhiều.",
+          "Tạo mật khẩu mạnh độc nhất, lưu vào Trình quản lý mật khẩu và bật xác thực 2 lớp (2FA).",
+          "Dùng mật khẩu cũ nhưng thêm số '123' hoặc năm sinh vào cuối cho khác đi.",
+          "Ghi mật khẩu ra giấy nhớ (Sticky Note) rồi dán ngay lên cạnh màn hình máy tính."
+        ],
+        "correct_index": 1,
+        "explanation": "Chuẩn bảo mật! Mật khẩu riêng biệt kết hợp 2FA ngăn chặn gần như tuyệt đối nguy cơ chiếm đoạt.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Một mật khẩu bị lộ có thể kéo theo cả tài khoản cá nhân và tài khoản công ty.",
+            "risk_points": 90
+          },
+          {
+            "consequence": "Mỗi tài khoản có một mật khẩu riêng và lớp xác thực bổ sung để hạn chế ảnh hưởng từ rò rỉ.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Biến thể dễ đoán từ mật khẩu cũ vẫn có thể bị thử khi mật khẩu gốc đã lộ.",
+            "risk_points": 68
+          },
+          {
+            "consequence": "Người đi ngang có thể đọc hoặc chụp mật khẩu ngay tại bàn làm việc.",
+            "risk_points": 57
+          }
+        ]
+      },
+      {
+        "question": "Nhận thông báo duyệt đăng nhập lạ (MFA Fatigue)",
+        "context": "Lúc 1 giờ sáng, điện thoại bạn liên tục hiện thông báo yêu cầu bấm 'Chấp thuận' (Approve) đăng nhập tài khoản công ty dù bạn đang ngủ.",
+        "choices": [
+          "Bấm 'Từ chối' (Deny), đổi ngay mật khẩu tài khoản và báo cáo sự cố cho bộ phận IT.",
+          "Tắt nguồn điện thoại đi ngủ tiếp, sáng mai tính sau.",
+          "Gỡ bỏ ứng dụng xác thực 2FA để không bị làm phiền vào ban đêm.",
+          "Bấm 'Chấp thuận' cho đỡ phiền để tắt tiếng chuông thông báo."
+        ],
+        "correct_index": 0,
+        "explanation": "Xử lý chuẩn xác! Thông báo lạ chứng tỏ mật khẩu của bạn đã bị lộ và cần đổi ngay lập tức.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Yêu cầu bất thường bị từ chối và bộ phận IT có thể kiểm tra các lần đăng nhập lạ.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Việc tắt điện thoại bỏ lỡ cơ hội báo sự cố, trong khi lần thử đăng nhập có thể tiếp tục.",
+            "risk_points": 40
+          },
+          {
+            "consequence": "Bạn có thể mất công cụ xác thực hoặc bị khóa khỏi tài khoản trong lúc chưa xử lý yêu cầu lạ.",
+            "risk_points": 73
+          },
+          {
+            "consequence": "Việc chấp thuận có thể cấp cho người khác quyền truy cập tài khoản công ty.",
+            "risk_points": 100
+          }
+        ]
+      },
+      {
+        "question": "Ứng dụng chỉnh sửa ảnh đòi quyền đọc tin nhắn SMS & Danh bạ",
+        "context": "Bạn vừa cài một ứng dụng ghép ảnh miễn phí trên điện thoại. Khi mở lên, ứng dụng yêu cầu cấp quyền truy cập Tin nhắn SMS, Nhật ký cuộc gọi và Danh bạ.",
+        "choices": [
+          "Bấm 'Cho phép tất cả' cho nhanh để vào chỉnh ảnh.",
+          "Từ chối các quyền vô lý này, chỉ cấp quyền truy cập Ảnh/Thư viện hoặc gỡ bỏ ứng dụng.",
+          "Cho phép tạm thời rồi để nguyên như vậy dùng hàng tháng trời.",
+          "Cấp quyền Quản trị thiết bị (Device Admin) cho ứng dụng chỉnh ảnh."
+        ],
+        "correct_index": 1,
+        "explanation": "Chuẩn nguyên tắc đặc quyền tối thiểu (Least Privilege)! Chỉ cấp đúng quyền cần thiết.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Ứng dụng có thể đọc danh bạ, nhật ký cuộc gọi và nội dung tin nhắn ngoài nhu cầu chỉnh ảnh.",
+            "risk_points": 77
+          },
+          {
+            "consequence": "Bạn hạn chế quyền truy cập ở mức cần thiết để xử lý ảnh hoặc dừng dùng ứng dụng đáng ngờ.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Việc quên thu hồi quyền kéo dài thời gian ứng dụng có thể truy cập dữ liệu cá nhân.",
+            "risk_points": 84
+          },
+          {
+            "consequence": "Quyền quản trị có thể cho ứng dụng kiểm soát thêm cài đặt và khiến việc gỡ bỏ khó hơn.",
+            "risk_points": 95
+          }
+        ]
+      },
+      {
+        "question": "Lưu thông tin thẻ tín dụng trên trình duyệt và các web mua sắm lạ",
+        "context": "Bạn mua hàng trên một website bán đồ giảm giá mới tìm thấy trên mạng xã hội. Trình duyệt hỏi có muốn lưu thông tin thẻ thanh toán không.",
+        "choices": [
+          "Lưu thông tin thẻ trên mọi website và bật tự động điền (Autofill) trên máy tính dùng chung.",
+          "Dùng thẻ ảo (Virtual Card) có giới hạn hạn mức, không lưu thẻ trên web lạ và bật thông báo biến động số dư.",
+          "Chụp ảnh hai mặt thẻ tín dụng lưu trong album ảnh điện thoại cho tiện gõ số khi mua hàng.",
+          "Nhờ người bán hàng thanh toán hộ bằng cách gửi số thẻ và mã CVV qua tin nhắn."
+        ],
+        "correct_index": 1,
+        "explanation": "Quá chuyên nghiệp! Thẻ ảo giới hạn hạn mức giúp khoanh vùng thiệt hại bằng 0 nếu web bị hack.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Thông tin thẻ có thể được tự động điền hoặc nhìn thấy khi người khác dùng chung máy tính.",
+            "risk_points": 78
+          },
+          {
+            "consequence": "Hạn mức thẻ ảo giảm thiệt hại có thể xảy ra, còn thông báo giúp bạn theo dõi giao dịch lạ.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Ảnh thẻ có thể bị đọc khi thiết bị, tài khoản ảnh hoặc bản sao lưu bị truy cập.",
+            "risk_points": 71
+          },
+          {
+            "consequence": "Người bán có thể sử dụng hoặc chuyển tiếp số thẻ và mã bảo mật cho người khác.",
+            "risk_points": 100
+          }
+        ]
+      },
+      {
+        "question": "Cài đặt Extension tải video miễn phí trên Chrome",
+        "context": "Bạn muốn tải video từ một trang web nên tìm kiếm và định cài một Extension không rõ tác giả, có rất ít lượt tải và yêu cầu quyền 'Đọc và thay đổi tất cả dữ liệu của bạn trên mọi trang web'.",
+        "choices": [
+          "Tải tệp `.crx` trôi nổi từ một blog lạ rồi bật chế độ Nhà phát triển (Developer Mode) để cài ép.",
+          "Cài đặt ngay và bấm chấp nhận mọi quyền truy cập.",
+          "Không cài các Extension lạ ít đánh giá; chỉ dùng tiện ích từ nhà phát triển uy tín và rà soát quyền định kỳ.",
+          "Cài cùng lúc 10 Extension khác nhau xem cái nào tải được thì giữ lại hết."
+        ],
+        "correct_index": 2,
+        "explanation": "Chính xác! Tiện ích mở rộng trình duyệt có quyền rất sâu nên cần chọn lọc cực kỳ kỹ.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Tiện ích chưa được kiểm chứng có thể truy cập dữ liệu trình duyệt với quyền quá rộng.",
+            "risk_points": 96
+          },
+          {
+            "consequence": "Tiện ích được cấp quyền có thể đọc hoặc sửa nội dung trên các trang bạn mở.",
+            "risk_points": 85
+          },
+          {
+            "consequence": "Bạn giữ dữ liệu duyệt web khỏi tiện ích chưa được xác minh và kiểm soát được quyền đã cấp.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Cài nhiều tiện ích chưa kiểm tra làm tăng số nguồn có thể truy cập dữ liệu trình duyệt.",
+            "risk_points": 90
+          }
+        ]
+      },
+      {
+        "question": "Cấu hình bộ phát Wi-Fi (Router) mới mua tại nhà",
+        "context": "Nhà mạng vừa lắp đặt cho bạn một bộ phát Wi-Fi mới. Mật khẩu quản trị trang cấu hình (192.168.1.1) đang là 'admin / admin'.",
+        "choices": [
+          "Đổi ngay mật khẩu quản trị Router thành mật khẩu mạnh, bật chuẩn mã hóa WPA2/WPA3 cho Wi-Fi.",
+          "Tắt mật khẩu Wi-Fi để hàng xóm dùng chung cho vui và khỏi phải nhập mật khẩu.",
+          "Sử dụng chuẩn mã hóa cũ WEP vì thấy nó có chữ cái ngắn gọn.",
+          "Giữ nguyên tài khoản 'admin / admin' để sau này dễ nhớ khi cần cài đặt lại."
+        ],
+        "correct_index": 0,
+        "explanation": "Chính xác! Bảo vệ lớp mạng biên (Router) giúp toàn bộ thiết bị trong nhà an toàn hơn.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Bạn giảm nguy cơ người khác đăng nhập bộ phát bằng mật khẩu mặc định và bảo vệ kết nối Wi-Fi.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Người gần đó có thể tham gia mạng gia đình mà không cần được phép.",
+            "risk_points": 80
+          },
+          {
+            "consequence": "Chuẩn mã hóa lỗi thời làm kết nối gia đình dễ bị truy cập trái phép hơn.",
+            "risk_points": 75
+          },
+          {
+            "consequence": "Người biết thông tin mặc định có thể đăng nhập bộ phát và đổi cài đặt mạng.",
+            "risk_points": 92
+          }
+        ]
+      },
+      {
+        "question": "Khi tạo mật khẩu mới cho tài khoản quan trọng, lựa chọn nào an toàn nhất?",
+        "context": "",
+        "choices": [
+          "Dùng ngày sinh và tên viết tắt",
+          "Dùng cùng mật khẩu với email để dễ nhớ",
+          "Dùng chuỗi dài, riêng biệt và lưu trong trình quản lý mật khẩu đáng tin cậy",
+          "Dùng Password123! rồi thay số mỗi tháng"
+        ],
+        "correct_index": 2,
+        "explanation": "Mật khẩu dài, duy nhất cho từng dịch vụ giúp hạn chế thiệt hại khi một website bị rò rỉ dữ liệu.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Tên và ngày sinh có thể dễ đoán từ các thông tin từng công khai.",
+            "risk_points": 72
+          },
+          {
+            "consequence": "Nếu mật khẩu email bị lộ, tài khoản quan trọng cũng gặp nguy cơ bị truy cập.",
+            "risk_points": 88
+          },
+          {
+            "consequence": "Chuỗi riêng biệt hạn chế ảnh hưởng khi tài khoản khác bị lộ mật khẩu.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Mẫu mật khẩu quen thuộc với phần số thay đổi vẫn có thể bị đoán.",
+            "risk_points": 63
+          }
+        ]
+      },
+      {
+        "question": "Bạn nhận thông báo đăng nhập MFA mà bản thân không thực hiện. Việc cần làm đầu tiên?",
+        "context": "",
+        "choices": [
+          "Nhấn chấp thuận để thông báo biến mất",
+          "Từ chối yêu cầu, đổi mật khẩu từ thiết bị tin cậy và kiểm tra phiên đăng nhập",
+          "Gửi mã MFA cho bộ phận hỗ trợ qua chat",
+          "Tắt MFA vĩnh viễn"
+        ],
+        "correct_index": 1,
+        "explanation": "Từ chối yêu cầu không do bạn khởi tạo, sau đó bảo vệ tài khoản và rà soát các phiên đăng nhập.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Việc bấm chấp thuận có thể cho người đang yêu cầu đăng nhập quyền truy cập.",
+            "risk_points": 100
+          },
+          {
+            "consequence": "Bạn chặn yêu cầu trước mắt và có thể tìm phiên đã đăng nhập bất thường.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Một mã còn hiệu lực có thể bị dùng để xác nhận truy cập trái phép.",
+            "risk_points": 96
+          },
+          {
+            "consequence": "Bỏ xác thực nhiều lớp làm giảm khả năng bảo vệ nếu mật khẩu đã bị lộ.",
+            "risk_points": 84
+          }
+        ]
+      },
+      {
+        "question": "Một ứng dụng đèn pin yêu cầu quyền đọc danh bạ và micro. Bạn nên làm gì?",
+        "context": "",
+        "choices": [
+          "Cho phép vì ứng dụng miễn phí",
+          "Chỉ cho phép một lần rồi quên",
+          "Cân nhắc gỡ ứng dụng hoặc từ chối các quyền không cần thiết",
+          "Cấp quyền quản trị thiết bị"
+        ],
+        "correct_index": 2,
+        "explanation": "Quyền truy cập phải phù hợp với chức năng. Ứng dụng đèn pin không cần đọc danh bạ hay ghi âm.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Ứng dụng có thể tiếp cận danh bạ hoặc thu âm ngoài nhu cầu bật đèn.",
+            "risk_points": 67
+          },
+          {
+            "consequence": "Việc cấp quyền một lần vẫn có thể cho ứng dụng tiếp cận dữ liệu trong phiên đó.",
+            "risk_points": 44
+          },
+          {
+            "consequence": "Ứng dụng không nhận được quyền đọc danh bạ hoặc dùng micro khi chúng không cần thiết.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Quyền quản trị tạo thêm rủi ro với cài đặt thiết bị và có thể làm việc gỡ ứng dụng khó hơn.",
+            "risk_points": 93
+          }
+        ]
+      },
+      {
+        "question": "Bạn phát hiện mật khẩu của mình xuất hiện trong thông báo rò rỉ dữ liệu. Nên ưu tiên hành động nào?",
+        "context": "",
+        "choices": [
+          "Đổi mật khẩu đó và mọi nơi đã tái sử dụng, bật MFA",
+          "Chờ xem có bị đăng nhập trái phép không",
+          "Xóa email cảnh báo",
+          "Đăng mật khẩu lên nhóm để hỏi"
+        ],
+        "correct_index": 0,
+        "explanation": "Đổi ngay mật khẩu bị lộ và các mật khẩu trùng lặp, sau đó bật MFA và kiểm tra hoạt động tài khoản.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Mật khẩu đã lộ mất hiệu lực ở các tài khoản liên quan và MFA thêm một lớp bảo vệ.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Người khác có thêm thời gian thử mật khẩu đã lộ trước khi bạn đổi nó.",
+            "risk_points": 68
+          },
+          {
+            "consequence": "Xóa cảnh báo khiến bạn mất dấu sự cố nhưng mật khẩu bị lộ vẫn còn hiệu lực.",
+            "risk_points": 55
+          },
+          {
+            "consequence": "Bạn phổ biến trực tiếp mật khẩu đang dùng cho nhiều người, mở rộng phạm vi lộ lọt.",
+            "risk_points": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "thiet-bi-mang",
+    "title": "Thiết bị & kết nối",
+    "category": "Wi-Fi • USB • mã độc • cập nhật",
+    "description": "Thực hành lựa chọn an toàn khi sử dụng thiết bị, mạng và phần mềm.",
+    "questions": [
+      {
+        "question": "Điểm phát Wi-Fi miễn phí tại quán cà phê",
+        "context": "Tại quán cà phê, bạn thấy 2 mạng Wi-Fi không mật khẩu: 'Cafe_Free_Wifi' và 'Cafe_Free_5G_VIP'. Bạn đang cần chuyển khoản gấp cho đối tác.",
+        "choices": [
+          "Kết nối thử cả hai mạng xem mạng nào vào được web nhanh hơn thì dùng.",
+          "Dùng Wi-Fi miễn phí nhưng mở trình duyệt ẩn danh (Incognito) để chuyển khoản.",
+          "Kết nối ngay vào 'Cafe_Free_5G_VIP' vì tốc độ cao và thực hiện chuyển khoản.",
+          "Tắt Wi-Fi, chuyển sang dùng dữ liệu di động 4G/5G cá nhân để giao dịch ngân hàng."
+        ],
+        "correct_index": 3,
+        "explanation": "Tuyệt vời! Mạng di động 4G/5G có cơ chế mã hóa riêng, an toàn hơn nhiều so với Wi-Fi công cộng.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Kết nối lần lượt hai mạng chưa xác minh khiến thiết bị tiếp xúc thêm với các điểm phát đáng ngờ.",
+            "risk_points": 46
+          },
+          {
+            "consequence": "Chế độ ẩn danh chỉ hạn chế dấu vết trên máy, nên không bảo vệ giao dịch khỏi rủi ro của mạng lạ.",
+            "risk_points": 68
+          },
+          {
+            "consequence": "Bạn thực hiện giao dịch trên mạng chưa xác minh và có thể gặp trang hoặc yêu cầu kết nối giả.",
+            "risk_points": 83
+          },
+          {
+            "consequence": "Giao dịch dùng kết nối dữ liệu di động của bạn, tránh các điểm phát chưa xác minh tại quán.",
+            "risk_points": 0
+          }
+        ]
+      },
+      {
+        "question": "Nhặt được USB lạ ở bãi đỗ xe công ty",
+        "context": "Trên đường đi làm vào văn phòng, bạn nhặt được một chiếc USB có dán nhãn 'Bảng Lương Thưởng Quý 4'.",
+        "choices": [
+          "Cắm vào máy tính của đồng nghiệp ngồi bên cạnh để nhờ mở giúp.",
+          "Cắm ngay vào máy tính công ty để xem bên trong có danh sách lương không.",
+          "Tuyệt đối không cắm vào bất kỳ máy nào, bàn giao ngay cho bộ phận IT / An ninh thông tin.",
+          "Mang về nhà cắm vào máy tính cá nhân của mình để kiểm tra trước cho an toàn."
+        ],
+        "correct_index": 2,
+        "explanation": "Chính xác! Bộ phận IT có môi trường cách ly (Sandbox) chuyên dụng để xử lý thiết bị lạ.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Máy của đồng nghiệp và dữ liệu công ty có thể bị ảnh hưởng nếu USB chứa nội dung độc hại.",
+            "risk_points": 90
+          },
+          {
+            "consequence": "Ngay khi USB được sử dụng trên máy công ty, thiết bị và dữ liệu nội bộ có thể gặp rủi ro.",
+            "risk_points": 95
+          },
+          {
+            "consequence": "Bộ phận phụ trách tiếp nhận USB để xử lý mà không đưa nó vào máy đang làm việc.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Máy và dữ liệu cá nhân của bạn vẫn có thể bị ảnh hưởng khi dùng USB chưa rõ nguồn.",
+            "risk_points": 77
+          }
+        ]
+      },
+      {
+        "question": "Tệp đính kèm hóa đơn dạng .zip / .exe",
+        "context": "Một khách hàng lạ gửi email đính kèm tệp 'HoaDon_ThanhToan.pdf.exe' và giục bạn mở ngay để đối chiếu công nợ.",
+        "choices": [
+          "Tắt phần mềm diệt virus trên máy vì sợ nó chặn nhầm tệp hóa đơn của khách.",
+          "Đổi tên tệp xóa chữ '.exe' đi rồi mở bằng trình đọc PDF.",
+          "Nhấp đúp mở tệp ngay vì thấy có chữ '.pdf' ở tên tệp.",
+          "Không mở tệp, kiểm tra định dạng đuôi tệp và liên hệ xác nhận với khách hàng qua kênh chính thức."
+        ],
+        "correct_index": 3,
+        "explanation": "Rất tỉnh táo! Phát hiện đuôi tệp thực thi bất thường giúp ngăn chặn mã độc tống tiền.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Máy mất một lớp bảo vệ đúng lúc tiếp xúc với tệp chưa được xác minh.",
+            "risk_points": 92
+          },
+          {
+            "consequence": "Đổi tên không biến nội dung thành hóa đơn PDF và dễ khiến bạn hoặc đồng nghiệp nhầm tệp là an toàn.",
+            "risk_points": 47
+          },
+          {
+            "consequence": "Tệp thực thi giả hóa đơn có thể chạy khi mở và gây hại cho máy hoặc dữ liệu công nợ.",
+            "risk_points": 100
+          },
+          {
+            "consequence": "Bạn xác minh hóa đơn qua kênh chính thức trước khi tệp đáng ngờ được mở.",
+            "risk_points": 0
+          }
+        ]
+      },
+      {
+        "question": "Quét mã QR dán đè ở trạm sạc / bãi gửi xe",
+        "context": "Tại bãi giữ xe công cộng, bạn thấy một mã QR thanh toán được in trên giấy dán đè lên biển bảng gốc, dẫn tới một trang web lạ yêu cầu nhập thông tin thẻ.",
+        "choices": [
+          "Dùng tài khoản ngân hàng phụ nhưng vẫn nhập mật khẩu ngân hàng vào trang web đó.",
+          "Quét mã và nhập số thẻ tín dụng cùng mã CVV để thanh toán nhanh.",
+          "Kiểm tra bề mặt tem dán, xem kỹ đường link hiện ra trước khi mở và hỏi nhân viên quản lý.",
+          "Quét thử bằng camera điện thoại rồi bấm mở mọi đường link hiện ra để xem giao diện."
+        ],
+        "correct_index": 2,
+        "explanation": "Rất cẩn trọng! Luôn kiểm tra tên miền đích của mã QR trước khi thực hiện giao dịch.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Mật khẩu của tài khoản phụ vẫn có thể bị lấy và tài khoản đó có thể bị sử dụng trái phép.",
+            "risk_points": 92
+          },
+          {
+            "consequence": "Số thẻ và mã CVV gửi vào trang giả có thể bị dùng cho thanh toán trái phép.",
+            "risk_points": 100
+          },
+          {
+            "consequence": "Bạn có cơ hội phát hiện mã dán đè và xác minh phương thức thanh toán với nhân viên.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Mở trang lạ có thể đưa bạn đến biểu mẫu giả hoặc yêu cầu cấp quyền bất thường.",
+            "risk_points": 45
+          }
+        ]
+      },
+      {
+        "question": "Thông báo cập nhật bản vá bảo mật hệ điều hành",
+        "context": "Windows / macOS thông báo có bản cập nhật bảo mật quan trọng (Security Patch), nhưng bạn đang bận làm việc.",
+        "choices": [
+          "Hẹn giờ cập nhật vào cuối ngày làm việc (ngoài giờ) và tiến hành khởi động lại để vá lỗi.",
+          "Bấm 'Nhắc lại sau' liên tục trong suốt 6 tháng liền.",
+          "Tải các bản 'Crack / Patch' trôi nổi trên mạng về chạy thay cho cập nhật chính hãng.",
+          "Tắt vĩnh viễn dịch vụ cập nhật (Windows Update) để máy không bao giờ khởi động lại."
+        ],
+        "correct_index": 0,
+        "explanation": "Hợp lý và an toàn! Vừa không gián đoạn công việc, vừa đảm bảo hệ thống được vá lỗi kịp thời.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Bản vá chính thức được cài trong ngày và máy khởi động lại vào thời điểm phù hợp.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Các lỗi đã có bản vá vẫn tồn tại trên máy thêm nhiều tháng.",
+            "risk_points": 72
+          },
+          {
+            "consequence": "Bản vá giả có thể mang phần mềm độc hại và không khắc phục được lỗi ban đầu.",
+            "risk_points": 100
+          },
+          {
+            "consequence": "Máy bỏ lỡ cả bản vá hiện tại lẫn các cập nhật bảo mật về sau.",
+            "risk_points": 88
+          }
+        ]
+      },
+      {
+        "question": "Sạc pin điện thoại qua cổng USB công cộng ở sân bay",
+        "context": "Điện thoại sắp hết pin ở sân bay, bạn thấy một trụ sạc chỉ có sẵn đầu dây cáp USB (không có ổ cắm điện 220V).",
+        "choices": [
+          "Cắm vào dây cáp USB công cộng và mở khóa màn hình suốt quá trình sạc.",
+          "Mượn laptop của một người lạ ngồi cạnh để cắm nhờ sạc qua cổng USB.",
+          "Cắm thẳng cáp USB đó vào điện thoại và bấm 'Tin cậy máy tính này' (Trust) khi màn hình hỏi.",
+          "Dùng pin sạc dự phòng cá nhân, hoặc dùng củ sạc riêng cắm vào ổ điện 220V (hoặc USB Data Blocker)."
+        ],
+        "correct_index": 3,
+        "explanation": "An toàn tuyệt đối! Tách biệt đường truyền dữ liệu giúp ngăn chặn mọi rủi ro qua cổng sạc.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Điện thoại đã mở khóa nối vào cổng chưa xác minh, tăng nguy cơ trao đổi dữ liệu ngoài ý muốn.",
+            "risk_points": 48
+          },
+          {
+            "consequence": "Kết nối USB với máy người lạ có thể hiện yêu cầu chia sẻ dữ liệu mà bạn không mong đợi.",
+            "risk_points": 57
+          },
+          {
+            "consequence": "Việc bấm tin cậy có thể cho thiết bị ở đầu cáp truy cập dữ liệu được điện thoại cho phép.",
+            "risk_points": 86
+          },
+          {
+            "consequence": "Bạn có thể sạc pin qua nguồn riêng hoặc kết nối chỉ truyền điện, hạn chế đường trao đổi dữ liệu.",
+            "risk_points": 0
+          }
+        ]
+      },
+      {
+        "question": "Bán hoặc thanh lý điện thoại / laptop cũ",
+        "context": "Bạn chuẩn bị bán lại chiếc điện thoại cũ cho một cửa hàng thu mua điện thoại.",
+        "choices": [
+          "Chỉ xóa thủ công các bức ảnh nhạy cảm trong album rồi đem đi bán luôn.",
+          "Sao lưu dữ liệu, đăng xuất toàn bộ tài khoản (iCloud/Google), mã hóa và Khôi phục cài đặt gốc (Factory Reset).",
+          "Quên tháo thẻ SIM và thẻ nhớ microSD bên trong máy trước khi giao cho cửa hàng.",
+          "Chỉ cần đổi hình nền và xóa ứng dụng ngân hàng là đủ an toàn."
+        ],
+        "correct_index": 1,
+        "explanation": "Hoàn hảo! Quy trình xóa sạch đúng chuẩn đảm bảo dữ liệu cũ không thể bị khôi phục.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Tệp đã xóa có thể còn trong mục đã xóa gần đây, còn tài khoản và dữ liệu khác vẫn trên máy.",
+            "risk_points": 65
+          },
+          {
+            "consequence": "Bạn giữ bản sao cần thiết và giảm nguy cơ người mua truy cập dữ liệu hay phiên đăng nhập cũ.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Người nhận thiết bị có thể truy cập dữ liệu trên thẻ nhớ hoặc sử dụng SIM chưa tháo.",
+            "risk_points": 79
+          },
+          {
+            "consequence": "Nhiều dữ liệu và tài khoản có thể vẫn được lưu trên máy sau khi chỉ xóa ứng dụng ngân hàng.",
+            "risk_points": 92
+          }
+        ]
+      },
+      {
+        "question": "Máy tính bất ngờ xuất hiện cửa sổ đòi tiền để mở khóa tệp. Hành động phù hợp nhất?",
+        "context": "",
+        "choices": [
+          "Trả tiền ngay để lấy lại dữ liệu",
+          "Tắt mọi bản sao lưu",
+          "Ngắt máy khỏi mạng, báo bộ phận IT và làm theo quy trình ứng phó sự cố",
+          "Tải công cụ giải mã từ quảng cáo"
+        ],
+        "correct_index": 2,
+        "explanation": "Cô lập thiết bị để hạn chế lây lan, giữ bằng chứng và báo người phụ trách. Không tự ý trả tiền hoặc tải công cụ không rõ nguồn.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Bạn có thể mất tiền mà vẫn không lấy lại được tệp, trong khi sự cố tiếp tục diễn ra.",
+            "risk_points": 87
+          },
+          {
+            "consequence": "Việc tắt sao lưu có thể làm gián đoạn khả năng phục hồi mà không xử lý máy đang bị ảnh hưởng.",
+            "risk_points": 77
+          },
+          {
+            "consequence": "Việc cách ly giúp hạn chế lây lan và đội IT có thể đánh giá khả năng khôi phục dữ liệu.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Công cụ chưa kiểm chứng có thể gây hại thêm hoặc làm chậm việc phục hồi an toàn.",
+            "risk_points": 96
+          }
+        ]
+      },
+      {
+        "question": "Một USB không rõ nguồn gốc được tìm thấy ở hành lang. Bạn nên làm gì?",
+        "context": "",
+        "choices": [
+          "Cắm vào máy cá nhân để xem chủ sở hữu",
+          "Mang đến bộ phận IT/bảo vệ, không cắm vào thiết bị",
+          "Cắm vào máy ảo có mạng",
+          "Gửi cho đồng nghiệp thử trước"
+        ],
+        "correct_index": 1,
+        "explanation": "USB lạ có thể chứa mã độc hoặc thiết bị giả lập bàn phím. Không cắm thử; bàn giao cho bộ phận phụ trách.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Máy cá nhân có thể bị ảnh hưởng trước khi bạn biết ai là chủ USB.",
+            "risk_points": 77
+          },
+          {
+            "consequence": "Thiết bị được xử lý qua IT hoặc bảo vệ mà không phải cắm vào máy làm việc.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Máy ảo vẫn có kết nối mạng và USB có thể chạm tới thiết bị hoặc tài nguyên dùng chung nếu cấu hình không cách ly.",
+            "risk_points": 65
+          },
+          {
+            "consequence": "Bạn chuyển rủi ro sang thiết bị của đồng nghiệp và có thể làm tăng số máy bị ảnh hưởng.",
+            "risk_points": 86
+          }
+        ]
+      },
+      {
+        "question": "Khi cài đặt bản cập nhật hệ điều hành, cách nào an toàn?",
+        "context": "",
+        "choices": [
+          "Tải từ trang chính thức hoặc chức năng cập nhật tích hợp",
+          "Tải file từ đường dẫn quảng cáo",
+          "Tắt antivirus trước khi cài",
+          "Dùng bản cập nhật đã bị chỉnh sửa để nhẹ hơn"
+        ],
+        "correct_index": 0,
+        "explanation": "Cập nhật từ nguồn chính thức giúp vá lỗ hổng và giảm nguy cơ cài nhầm phần mềm độc hại.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Bạn nhận bản vá từ nguồn được xác minh và giảm nguy cơ cài nhầm tệp giả.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Đường dẫn quảng cáo có thể đưa đến trình cập nhật giả và làm hại thiết bị.",
+            "risk_points": 89
+          },
+          {
+            "consequence": "Máy mất một lớp kiểm tra trong lúc xử lý tệp cài đặt.",
+            "risk_points": 73
+          },
+          {
+            "consequence": "Bản đã chỉnh sửa có thể bỏ mất bản vá hoặc chứa mã không rõ nguồn.",
+            "risk_points": 95
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "du-lieu-rieng-tu",
+    "title": "Dữ liệu & quyền riêng tư",
+    "category": "Sao lưu • dữ liệu • AI • chia sẻ",
+    "description": "Học cách bảo vệ dữ liệu cá nhân, dữ liệu công việc và quyền truy cập.",
+    "questions": [
+      {
+        "question": "Chiến lược sao lưu dữ liệu quan trọng (Backup)",
+        "context": "Bạn đang lưu trữ khóa luận tốt nghiệp và toàn bộ dữ liệu dự án quan trọng chỉ trên duy nhất ổ cứng laptop cá nhân.",
+        "choices": [
+          "Copy thêm 1 thư mục nữa ngay trên cùng ổ đĩa C của laptop đó.",
+          "Gửi toàn bộ dữ liệu mật của công ty lên một trang web chia sẻ công khai không đặt mật khẩu.",
+          "Không cần sao lưu vì laptop mới mua rất bền, khó hỏng.",
+          "Áp dụng quy tắc 3-2-1: Lưu 3 bản sao, trên 2 loại phương tiện khác nhau và 1 bản trên Cloud."
+        ],
+        "correct_index": 3,
+        "explanation": "Chuẩn mực vàng! Quy tắc 3-2-1 đảm bảo bạn luôn khôi phục được dữ liệu trong mọi thảm họa.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Hai bản nằm trên cùng ổ đĩa có thể cùng mất nếu ổ đó hỏng hoặc bị mã hóa.",
+            "risk_points": 55
+          },
+          {
+            "consequence": "Dữ liệu mật có thể bị người ngoài tải lại hoặc chia sẻ tiếp ngoài tầm kiểm soát của bạn.",
+            "risk_points": 98
+          },
+          {
+            "consequence": "Một lần mất máy, lỗi ổ đĩa hoặc nhiễm mã độc có thể làm mất bản dữ liệu duy nhất.",
+            "risk_points": 67
+          },
+          {
+            "consequence": "Bạn còn cơ hội khôi phục từ bản khác nếu một thiết bị hỏng hoặc thất lạc.",
+            "risk_points": 0
+          }
+        ]
+      },
+      {
+        "question": "Nhập mã nguồn và dữ liệu khách hàng vào AI công cộng",
+        "context": "Bạn muốn nhờ một công cụ AI trực tuyến miễn phí sửa lỗi đoạn code có chứa API Key thật và danh sách email khách hàng của công ty.",
+        "choices": [
+          "Dán nguyên văn toàn bộ đoạn code kèm API Key và dữ liệu khách hàng lên AI để sửa cho nhanh.",
+          "Xóa hoặc thay thế toàn bộ API Key và dữ liệu thật bằng dữ liệu giả (Mock data) trước khi hỏi AI.",
+          "Chỉ xóa tên khách hàng nhưng vẫn giữ nguyên API Key thật vì nghĩ AI không biết dùng.",
+          "Đăng tải cả file cấu hình `.env` lên diễn đàn hỏi đáp công cộng."
+        ],
+        "correct_index": 1,
+        "explanation": "Tuyệt vời! Ẩn danh hóa dữ liệu (Data Masking) giúp tận dụng AI mà vẫn bảo mật tuyệt đối.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Khóa truy cập thật và email khách hàng đều rời khỏi phạm vi quản lý của công ty.",
+            "risk_points": 98
+          },
+          {
+            "consequence": "Bạn vẫn mô tả được lỗi bằng dữ liệu giả mà không gửi khóa thật hoặc danh sách khách hàng.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Khóa thật vẫn có thể cấp quyền truy cập dịch vụ nếu bị lưu lại hoặc lộ ra.",
+            "risk_points": 86
+          },
+          {
+            "consequence": "Tệp cấu hình có thể công khai nhiều thông tin truy cập dịch vụ cùng lúc.",
+            "risk_points": 100
+          }
+        ]
+      },
+      {
+        "question": "Gửi danh sách khách hàng cho nhiều đối tác cùng lúc",
+        "context": "Bạn cần gửi email thông báo sự kiện tới 200 khách hàng VIP bên ngoài công ty.",
+        "choices": [
+          "Dùng email cá nhân miễn phí để gửi thay vì email tên miền công ty.",
+          "Nhập toàn bộ 200 địa chỉ email vào ô 'To' hoặc 'CC' rồi bấm gửi.",
+          "Đặt toàn bộ danh sách khách hàng vào ô 'BCC' (hoặc dùng công cụ Email Marketing chuyên dụng).",
+          "Đính kèm file Excel chứa đầy đủ SĐT, Email và địa chỉ của 200 khách hàng vào email gửi chung."
+        ],
+        "correct_index": 2,
+        "explanation": "Chính xác! Dùng BCC giúp ẩn danh sách người nhận, bảo vệ quyền riêng tư của khách hàng.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Danh sách khách hàng đi qua tài khoản cá nhân và có thể nằm ngoài kiểm soát của tổ chức.",
+            "risk_points": 52
+          },
+          {
+            "consequence": "Người nhận có thể nhìn thấy địa chỉ email của tất cả khách hàng khác.",
+            "risk_points": 70
+          },
+          {
+            "consequence": "Mỗi khách hàng nhận được thông báo mà không thấy danh sách địa chỉ của những người còn lại.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Email phát tán thêm địa chỉ và số điện thoại của khách hàng ngoài nội dung sự kiện cần gửi.",
+            "risk_points": 97
+          }
+        ]
+      },
+      {
+        "question": "Chia sẻ thư mục Google Drive chứa tài liệu nội bộ",
+        "context": "Bạn cần gửi tài liệu báo cáo tài chính cho 3 thành viên trong ban giám đốc qua Google Drive.",
+        "choices": [
+          "Đăng tải tệp lên một nhóm Facebook công khai rồi gắn thẻ (tag) 3 người đó vào.",
+          "Bật chế độ 'Bất kỳ ai có đường liên kết đều có thể chỉnh sửa' rồi gửi link vào nhóm.",
+          "Giới hạn quyền truy cập (Restricted), chỉ thêm đích danh 3 địa chỉ email của người nhận và tắt quyền tải xuống nếu cần.",
+          "Để chế độ 'Bất kỳ ai có liên kết đều có thể xem' vì nghĩ chỉ xem thì không sao."
+        ],
+        "correct_index": 2,
+        "explanation": "Chuẩn mực kiểm soát truy cập! Chỉ đúng người được chỉ định mới có thể mở tệp.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Người ngoài có thể xem, tải và chia sẻ tiếp tài liệu tài chính nội bộ.",
+            "risk_points": 100
+          },
+          {
+            "consequence": "Bất kỳ người nào nhận lại đường dẫn đều có thể sửa hoặc xóa nội dung được chia sẻ.",
+            "risk_points": 95
+          },
+          {
+            "consequence": "Chỉ các tài khoản được chỉ định có quyền truy cập tài liệu với mức quyền đã chọn.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Người được chuyển tiếp đường dẫn vẫn có thể xem và sao chép dữ liệu tài chính.",
+            "risk_points": 83
+          }
+        ]
+      },
+      {
+        "question": "Đẩy mã nguồn dự án lên GitHub công khai (Public Repo)",
+        "context": "Bạn vừa hoàn thành bài tập lớn kết nối cơ sở dữ liệu và chuẩn bị dùng `git push` đẩy code lên kho lưu trữ GitHub Public.",
+        "choices": [
+          "Lỡ push mật khẩu lên rồi thì chỉ cần tạo commit mới xóa dòng đó đi là xong.",
+          "Mã hóa mật khẩu bằng Base64 rồi dán vào code công khai cho an toàn.",
+          "Đẩy toàn bộ thư mục dự án lên, bao gồm cả chuỗi kết nối Database và mật khẩu viết cứng (Hardcode) trong code.",
+          "Tách toàn bộ thông tin nhạy cảm vào file `.env`, thêm `.env` vào `.gitignore` và kiểm tra kỹ `git diff` trước khi push."
+        ],
+        "correct_index": 3,
+        "explanation": "Chuẩn quy trình DevSecOps! Luôn tách biệt cấu hình bí mật khỏi mã nguồn.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Mật khẩu có thể còn trong lịch sử kho mã nguồn dù đã biến mất ở phiên bản mới nhất.",
+            "risk_points": 86
+          },
+          {
+            "consequence": "Dữ liệu Base64 có thể được đọc lại, nên bí mật tiếp tục nằm trong kho công khai.",
+            "risk_points": 88
+          },
+          {
+            "consequence": "Thông tin kết nối và mật khẩu có thể bị sao chép và tài khoản hoặc dữ liệu liên quan có thể bị truy cập.",
+            "risk_points": 100
+          },
+          {
+            "consequence": "Bạn phát hiện thông tin nhạy cảm trước khi đẩy mã và giữ tệp cấu hình ngoài kho công khai.",
+            "risk_points": 0
+          }
+        ]
+      },
+      {
+        "question": "Xử lý tài liệu giấy in chứa thông tin mật sau khi dùng xong",
+        "context": "Bạn vừa in nhầm một bản danh sách lương nhân viên và hợp đồng có thông tin cá nhân khách hàng.",
+        "choices": [
+          "Vò sơ qua rồi ném thẳng vào thùng rác công cộng dưới hành lang.",
+          "Đưa tài liệu vào máy hủy giấy (Paper Shredder) cắt vụn trước khi bỏ đi.",
+          "Tận dụng mặt sau của tờ giấy in nhầm đó để làm giấy nháp phát cho mọi người.",
+          "Để chồng giấy đó ngay trên khay máy in dùng chung của văn phòng."
+        ],
+        "correct_index": 1,
+        "explanation": "Chính xác! Hủy vật lý tài liệu giấy là bước bắt buộc đối với hồ sơ chứa dữ liệu nhạy cảm.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Người có quyền tiếp cận thùng rác có thể đọc lại giấy tờ còn nguyên nội dung.",
+            "risk_points": 71
+          },
+          {
+            "consequence": "Tài liệu được hủy theo cách làm giảm khả năng đọc lại dữ liệu cá nhân và lương.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Thông tin lương và hợp đồng có thể đến tay nhiều người khi giấy nháp được phát lại.",
+            "risk_points": 83
+          },
+          {
+            "consequence": "Bất kỳ ai dùng chung máy in cũng có thể vô tình cầm hoặc đọc tài liệu.",
+            "risk_points": 62
+          }
+        ]
+      },
+      {
+        "question": "Bạn cần gửi bảng tính có thông tin khách hàng cho đồng nghiệp. Cách chia sẻ phù hợp nhất?",
+        "context": "",
+        "choices": [
+          "Đặt liên kết công khai để ai có link cũng xem được",
+          "Gửi qua tài khoản cá nhân không mật khẩu",
+          "Chỉ cấp quyền cho đúng người nhận, đúng mức cần thiết và dùng kênh được tổ chức cho phép",
+          "Đăng lên nhóm cộng đồng để tải nhanh"
+        ],
+        "correct_index": 2,
+        "explanation": "Áp dụng nguyên tắc đặc quyền tối thiểu: giới hạn người nhận và quyền truy cập, tránh liên kết công khai.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Đường dẫn chuyển tiếp có thể cho người ngoài đọc toàn bộ bảng tính.",
+            "risk_points": 86
+          },
+          {
+            "consequence": "Dữ liệu nằm ngoài kênh của tổ chức và tệp không có lớp bảo vệ bổ sung khi bị chuyển tiếp.",
+            "risk_points": 75
+          },
+          {
+            "consequence": "Đồng nghiệp cần dữ liệu có quyền phù hợp, còn người ngoài phạm vi chia sẻ không có quyền mặc định.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Thành viên nhóm công cộng có thể tải xuống và phát tán dữ liệu khách hàng.",
+            "risk_points": 99
+          }
+        ]
+      },
+      {
+        "question": "Một chatbot AI công cộng yêu cầu bạn dán toàn bộ mã nguồn riêng và dữ liệu khách hàng để sửa lỗi. Bạn nên làm gì?",
+        "context": "",
+        "choices": [
+          "Dán toàn bộ vì chatbot sẽ xử lý nhanh",
+          "Ẩn tên dự án nhưng giữ nguyên dữ liệu cá nhân",
+          "Không đưa dữ liệu nhạy cảm; dùng dữ liệu giả lập hoặc công cụ AI đã được tổ chức phê duyệt",
+          "Gửi cả khóa API để AI kiểm tra"
+        ],
+        "correct_index": 2,
+        "explanation": "Không đưa dữ liệu cá nhân, bí mật kinh doanh, mã nguồn riêng hoặc khóa truy cập lên dịch vụ chưa được phê duyệt.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Mã nguồn riêng và hồ sơ khách hàng có thể bị gửi tới một dịch vụ chưa được phê duyệt.",
+            "risk_points": 98
+          },
+          {
+            "consequence": "Ẩn tên dự án vẫn để lộ dữ liệu cá nhân trong nội dung gửi đi.",
+            "risk_points": 84
+          },
+          {
+            "consequence": "Bạn vẫn có thể xử lý vấn đề bằng dữ liệu giả hoặc kênh được tổ chức kiểm soát.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Khóa API thật có thể tạo rủi ro truy cập trái phép hoặc phát sinh chi phí ngoài dự kiến.",
+            "risk_points": 100
+          }
+        ]
+      },
+      {
+        "question": "Bạn cần gửi email cho nhiều khách hàng mà không để họ thấy địa chỉ của nhau. Nên dùng trường nào?",
+        "context": "",
+        "choices": [
+          "To",
+          "CC",
+          "BCC",
+          "Reply-To"
+        ],
+        "correct_index": 2,
+        "explanation": "BCC ẩn danh sách người nhận với những người nhận khác, giúp bảo vệ quyền riêng tư.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Mỗi người nhận có thể đọc danh sách địa chỉ nằm trong trường người nhận chính.",
+            "risk_points": 75
+          },
+          {
+            "consequence": "Người nhận chính và người được gửi bản sao đều có thể thấy các địa chỉ trong trường CC.",
+            "risk_points": 70
+          },
+          {
+            "consequence": "Người nhận không thấy danh sách địa chỉ mà bạn đã đặt trong BCC.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Reply-To chỉ quyết định nơi nhận thư trả lời, nên không giúp ẩn địa chỉ trong các trường người nhận.",
+            "risk_points": 30
+          }
+        ]
+      },
+      {
+        "question": "Một file chứa danh sách khách hàng không còn cần thiết. Cách xử lý tốt nhất?",
+        "context": "",
+        "choices": [
+          "Để trong thư mục tải xuống",
+          "Xóa theo quy trình lưu trữ và tiêu hủy an toàn của tổ chức",
+          "Chuyển lên ổ đĩa cá nhân",
+          "Gửi cho người quen để sao lưu"
+        ],
+        "correct_index": 1,
+        "explanation": "Dữ liệu cần được lưu trữ và tiêu hủy theo chính sách. Không tự ý sao chép sang nơi cá nhân.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Bản dữ liệu thừa vẫn nằm ở vị trí dễ bị mở nhầm hoặc đồng bộ ngoài ý muốn.",
+            "risk_points": 46
+          },
+          {
+            "consequence": "Dữ liệu được xử lý theo thời hạn lưu trữ và cách tiêu hủy của tổ chức.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Bản sao cá nhân nằm ngoài nơi tổ chức có thể kiểm soát việc chia sẻ hoặc xóa.",
+            "risk_points": 72
+          },
+          {
+            "consequence": "Người không được cấp quyền nhận dữ liệu khách hàng, và tổ chức khó thu hồi bản sao đó.",
+            "risk_points": 96
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "lam-viec-an-toan",
+    "title": "Làm việc an toàn",
+    "category": "Bảo mật nơi làm việc • ứng phó sự cố",
+    "description": "Luyện phản ứng bình tĩnh và đúng quy trình trước sự cố an toàn thông tin.",
+    "questions": [
+      {
+        "question": "Rời khỏi bàn làm việc đi ăn trưa",
+        "context": "Đến giờ nghỉ trưa, bạn rời bàn làm việc trong 45 phút. Trên màn hình laptop đang mở sẵn email công ty và hệ thống quản trị.",
+        "choices": [
+          "Nhờ một thực tập sinh mới vào ngồi trông máy hộ.",
+          "Cứ để nguyên màn hình như vậy vì xung quanh toàn đồng nghiệp thân thiết.",
+          "Nhấn tổ hợp phím khóa màn hình ngay lập tức (Windows + L hoặc Cmd + Ctrl + Q) trước khi đứng dậy.",
+          "Chỉ thu nhỏ cửa sổ trình duyệt xuống thanh Taskbar rồi đi ăn."
+        ],
+        "correct_index": 2,
+        "explanation": "Thói quen vàng! Khóa màn hình mất 1 giây nhưng bảo vệ toàn bộ phiên làm việc của bạn.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Bạn giao một phiên đăng nhập đang mở cho người khác dù chưa xác minh họ có quyền truy cập.",
+            "risk_points": 54
+          },
+          {
+            "consequence": "Người đi ngang có thể đọc email hoặc thao tác trong hệ thống đang đăng nhập.",
+            "risk_points": 84
+          },
+          {
+            "consequence": "Phiên làm việc được bảo vệ trong lúc bạn rời bàn và mở lại sau khi xác thực.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Cửa sổ có thể được mở lại từ thanh tác vụ trong khi máy vẫn chưa khóa.",
+            "risk_points": 72
+          }
+        ]
+      },
+      {
+        "question": "Cảnh báo chứng chỉ bảo mật SSL/HTTPS không hợp lệ",
+        "context": "Khi truy cập một trang web giao dịch, trình duyệt hiện màn hình đỏ cảnh báo: 'Kết nối của bạn không phải là kết nối riêng tư (NET::ERR_CERT_AUTHORITY_INVALID)'.",
+        "choices": [
+          "Dừng truy cập ngay lập tức, kiểm tra lại đường truyền mạng và tên miền trang web.",
+          "Tắt tường lửa (Firewall) trên máy tính để trình duyệt không hiện cảnh báo nữa.",
+          "Đổi sang trình duyệt khác cũ hơn để không bị chặn cảnh báo.",
+          "Bấm 'Nâng cao -> Tiếp tục truy cập (không an toàn)' để vào trang web bằng được."
+        ],
+        "correct_index": 0,
+        "explanation": "Đúng đắn! Không bao giờ vượt qua cảnh báo chứng chỉ bảo mật trên các trang yêu cầu đăng nhập.",
+        "difficulty": "Cơ bản",
+        "choice_effects": [
+          {
+            "consequence": "Bạn tạm dừng truyền thêm thông tin và có thể kiểm tra tên miền hoặc kết nối trước khi tiếp tục.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Bạn mất một lớp bảo vệ của máy trong khi nguyên nhân cảnh báo chứng chỉ chưa được xử lý.",
+            "risk_points": 68
+          },
+          {
+            "consequence": "Trình duyệt cũ có thể bỏ qua một số kiểm tra và mang thêm lỗ hổng chưa được vá.",
+            "risk_points": 77
+          },
+          {
+            "consequence": "Bạn có thể gửi thông tin giao dịch qua kết nối mà trình duyệt không xác minh được.",
+            "risk_points": 95
+          }
+        ]
+      },
+      {
+        "question": "Truy cập hệ thống nội bộ công ty khi đang đi du lịch",
+        "context": "Bạn đang đi công tác ở khách sạn và cần truy cập vào máy chủ cơ sở dữ liệu nội bộ của công ty để kiểm tra báo cáo.",
+        "choices": [
+          "Gửi tài khoản đăng nhập hệ thống cho người nhà ở nhà đăng nhập hộ rồi chụp ảnh màn hình gửi qua.",
+          "Yêu cầu IT mở thẳng cổng Database (Port 3306/5432) ra ngoài Internet công cộng để kết nối cho tiện.",
+          "Kết nối thông qua mạng riêng ảo của công ty (Corporate VPN) có xác thực đa yếu tố (MFA).",
+          "Dùng Wi-Fi khách sạn không mật khẩu và truy cập qua đường dẫn HTTP không mã hóa."
+        ],
+        "correct_index": 2,
+        "explanation": "Đúng quy chuẩn! VPN tạo đường hầm mã hóa an toàn giữa thiết bị của bạn và mạng nội bộ công ty.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Thông tin đăng nhập và nội dung báo cáo có thể bị chuyển ra ngoài phạm vi được cấp quyền.",
+            "risk_points": 92
+          },
+          {
+            "consequence": "Máy chủ nội bộ bị đưa ra Internet công cộng và phải đối mặt với các truy cập không mong muốn.",
+            "risk_points": 100
+          },
+          {
+            "consequence": "Bạn truy cập báo cáo qua kết nối được công ty bảo vệ với một lớp xác thực bổ sung.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Dữ liệu và thông tin đăng nhập gửi qua HTTP có thể bị quan sát trên đường truyền.",
+            "risk_points": 95
+          }
+        ]
+      },
+      {
+        "question": "Phát hiện máy tính có dấu hiệu bị nhiễm mã độc",
+        "context": "Bạn lỡ bấm vào một tệp lạ, sau đó thấy chuột tự di chuyển và các tệp trên màn hình bắt đầu đổi đuôi lạ hàng loạt.",
+        "choices": [
+          "Cắm ngay ổ cứng di động chứa bản sao lưu vào máy để copy dữ liệu ra ngoài.",
+          "Gửi tệp mã độc đó qua email cho đồng nghiệp hỏi xem máy họ có bị giống mình không.",
+          "Cố gắng làm việc tiếp và giấu nhẹm sự việc vì sợ bị cấp trên khiển trách.",
+          "Ngắt kết nối mạng ngay lập tức (rút dây mạng / tắt Wi-Fi), giữ nguyên trạng thái máy và báo ngay cho đội ứng cứu sự cố (IT/SOC)."
+        ],
+        "correct_index": 3,
+        "explanation": "Xử lý chuẩn mực ứng phó sự cố! Ngắt mạng giúp cô lập mã độc, giữ nguyên máy giúp điều tra dấu vết.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Ổ sao lưu có thể bị ảnh hưởng cùng lúc với máy đang nhiễm, làm giảm khả năng phục hồi.",
+            "risk_points": 97
+          },
+          {
+            "consequence": "Đồng nghiệp có thể mở tệp qua email và làm sự cố lan sang máy khác.",
+            "risk_points": 100
+          },
+          {
+            "consequence": "Máy tiếp tục hoạt động và đội IT mất thời gian có thể dùng để khoanh vùng sự cố.",
+            "risk_points": 84
+          },
+          {
+            "consequence": "Cách ly mạng hạn chế sự cố lan rộng và giữ thông tin để đội ứng cứu điều tra.",
+            "risk_points": 0
+          }
+        ]
+      },
+      {
+        "question": "Khi rời bàn làm việc trong vài phút, bạn nên làm gì?",
+        "context": "",
+        "choices": [
+          "Khóa màn hình trước khi rời đi",
+          "Chỉ thu nhỏ cửa sổ",
+          "Để máy cho người gần đó trông",
+          "Tắt màn hình nhưng không khóa"
+        ],
+        "correct_index": 0,
+        "explanation": "Khóa màn hình giúp ngăn người khác truy cập phiên làm việc khi bạn vắng mặt.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Máy yêu cầu xác thực lại trước khi ai đó có thể mở phiên của bạn.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Người khác có thể mở lại cửa sổ đã thu nhỏ vì phiên vẫn ở trạng thái mở khóa.",
+            "risk_points": 69
+          },
+          {
+            "consequence": "Trông máy không giới hạn quyền đọc hay thao tác trong phiên đang đăng nhập.",
+            "risk_points": 64
+          },
+          {
+            "consequence": "Màn hình tắt vẫn có thể được bật lại mà không cần xác thực nếu máy chưa khóa.",
+            "risk_points": 74
+          }
+        ]
+      },
+      {
+        "question": "Bạn nhận được cuộc gọi video từ người có hình ảnh giống quản lý, yêu cầu chuyển tiền khẩn cấp. Cần làm gì?",
+        "context": "",
+        "choices": [
+          "Chuyển tiền vì đã nhìn thấy mặt",
+          "Xác minh yêu cầu qua số liên hệ/kênh nội bộ độc lập và quy trình phê duyệt",
+          "Chỉ hỏi tên dự án rồi chuyển",
+          "Gửi mã OTP để họ xác nhận"
+        ],
+        "correct_index": 1,
+        "explanation": "Deepfake có thể giả hình ảnh và giọng nói. Luôn xác minh yêu cầu tài chính qua kênh độc lập và quy trình chính thức.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Khoản tiền có thể đến tài khoản gian lận nếu hình ảnh quản lý bị mạo danh.",
+            "risk_points": 99
+          },
+          {
+            "consequence": "Bạn xác minh được người yêu cầu và quyền phê duyệt trước khi giao dịch diễn ra.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Tên dự án có thể đã lộ hoặc được biết trước, nên hỏi lại vẫn có thể dẫn đến chuyển nhầm tiền.",
+            "risk_points": 86
+          },
+          {
+            "consequence": "Mã còn hiệu lực có thể xác nhận một lần đăng nhập hoặc giao dịch mà bạn không thực hiện.",
+            "risk_points": 96
+          }
+        ]
+      },
+      {
+        "question": "Khi phát hiện gửi nhầm email có tệp nhạy cảm cho người ngoài, bạn nên làm gì?",
+        "context": "",
+        "choices": [
+          "Xóa email trong hộp thư đã gửi rồi bỏ qua",
+          "Báo ngay bộ phận phụ trách, cung cấp thông tin cần thiết và làm theo quy trình xử lý sự cố",
+          "Yêu cầu người nhận gửi lại tệp",
+          "Đăng thông báo công khai kèm tệp"
+        ],
+        "correct_index": 1,
+        "explanation": "Báo cáo sớm giúp tổ chức đánh giá mức độ ảnh hưởng, thu hồi quyền truy cập nếu có thể và thực hiện nghĩa vụ xử lý.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Xóa thư ở hộp thư của bạn không thu hồi tệp đã tới người ngoài.",
+            "risk_points": 66
+          },
+          {
+            "consequence": "Bộ phận phụ trách có thể đánh giá phạm vi lộ lọt và triển khai phương án thu hồi hoặc xử lý.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Tệp có thể được gửi thêm một lần trong khi người nhận vẫn giữ bản sao và sự cố chưa được báo.",
+            "risk_points": 53
+          },
+          {
+            "consequence": "Đăng công khai kèm tệp mở rộng phạm vi lộ lọt vượt xa người nhận nhầm ban đầu.",
+            "risk_points": 100
+          }
+        ]
+      },
+      {
+        "question": "Khi làm việc từ xa ở nơi công cộng, cách nào phù hợp?",
+        "context": "",
+        "choices": [
+          "Để màn hình hướng ra lối đi",
+          "Dùng Wi-Fi mở và chia sẻ hotspot cho mọi người",
+          "Dùng VPN/kết nối được tổ chức phê duyệt, tránh màn hình bị nhìn trộm và khóa thiết bị khi rời chỗ",
+          "Đăng nhập trên máy tính công cộng rồi lưu mật khẩu"
+        ],
+        "correct_index": 2,
+        "explanation": "Bảo vệ cả kết nối lẫn màn hình và thiết bị. Không lưu thông tin đăng nhập trên máy công cộng.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Người đi qua có thể nhìn được email, nội dung họp hoặc dữ liệu đang hiển thị.",
+            "risk_points": 58
+          },
+          {
+            "consequence": "Dùng mạng mở và chia sẻ kết nối làm tăng nguy cơ cho cả thiết bị làm việc lẫn người dùng kết nối chung.",
+            "risk_points": 76
+          },
+          {
+            "consequence": "Kết nối được phê duyệt, vị trí màn hình kín và khóa máy giúp giảm ba đường lộ thông tin thường gặp.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Máy dùng chung có thể lưu mật khẩu để người đến sau truy cập tài khoản công ty.",
+            "risk_points": 100
+          }
+        ]
+      },
+      {
+        "question": "Bạn nhận thấy tài khoản email tự gửi thư lạ mà bạn không soạn. Hành động phù hợp?",
+        "context": "",
+        "choices": [
+          "Đổi mật khẩu từ thiết bị sạch, thu hồi phiên lạ, bật MFA và báo IT",
+          "Xóa thư đã gửi",
+          "Chờ người nhận phản hồi",
+          "Tắt bộ lọc spam"
+        ],
+        "correct_index": 0,
+        "explanation": "Đây có thể là dấu hiệu tài khoản bị xâm nhập. Đổi thông tin xác thực, thu hồi phiên và báo cáo sự cố.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Thông tin đăng nhập mới, thu hồi phiên và báo IT giúp hạn chế tài khoản tiếp tục bị lợi dụng.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Thư trong hộp thư đã gửi biến mất nhưng các bản đã đến nơi và phiên đăng nhập lạ vẫn có thể tồn tại.",
+            "risk_points": 55
+          },
+          {
+            "consequence": "Tài khoản có thêm thời gian tiếp tục gửi thư lạ trước khi bạn xử lý phiên đăng nhập.",
+            "risk_points": 77
+          },
+          {
+            "consequence": "Hộp thư mất một lớp lọc thư rác trong khi nguyên nhân gửi thư tự động chưa được giải quyết.",
+            "risk_points": 64
+          }
+        ]
+      },
+      {
+        "question": "Một trang web yêu cầu cài chứng chỉ hoặc tiện ích không rõ nguồn để xem nội dung. Bạn nên?",
+        "context": "",
+        "choices": [
+          "Cài ngay để tiếp tục",
+          "Tải từ link dự phòng trên diễn đàn",
+          "Dừng thao tác, kiểm tra tính hợp pháp qua nguồn chính thức và không cấp quyền nếu chưa xác minh",
+          "Tắt bảo vệ trình duyệt"
+        ],
+        "correct_index": 2,
+        "explanation": "Không cài tiện ích hoặc chứng chỉ không rõ nguồn. Chúng có thể đọc dữ liệu duyệt web hoặc can thiệp kết nối.",
+        "difficulty": "Vận dụng",
+        "choice_effects": [
+          {
+            "consequence": "Chứng chỉ hoặc tiện ích chưa xác minh có thể tác động đến cách trình duyệt tin cậy kết nối hoặc cấp quyền dữ liệu.",
+            "risk_points": 98
+          },
+          {
+            "consequence": "Nguồn dự phòng trên diễn đàn không xác nhận tính hợp lệ và có thể phát tán bản đã thay đổi.",
+            "risk_points": 87
+          },
+          {
+            "consequence": "Bạn giữ nguyên các thiết lập bảo vệ và có thời gian xác minh yêu cầu qua nguồn chính thức.",
+            "risk_points": 0
+          },
+          {
+            "consequence": "Trình duyệt mất một lớp bảo vệ trong khi trang và yêu cầu cài đặt vẫn chưa được xác minh.",
+            "risk_points": 81
+          }
+        ]
+      }
+    ]
+  }
+]

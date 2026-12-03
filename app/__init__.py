@@ -1,0 +1,1 @@
+"""CyberSafe Chibi application package."""

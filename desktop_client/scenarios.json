@@ -1,0 +1,970 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "code": "canh-giac-lua-dao",
+      "title": "Nhận diện lừa đảo",
+      "theme": "Email phishing và giả mạo người gửi",
+      "intro": "Bạn đang đợi một bưu kiện. Email báo giao hàng thất bại đúng lúc bạn chuẩn bị rời công ty.",
+      "start": "hop-thu",
+      "nodes": {
+        "hop-thu": {
+          "title": "Email giao hàng gấp",
+          "text": "Email yêu cầu bạn xác nhận địa chỉ qua liên kết trong vòng 15 phút.",
+          "choices": [
+            {
+              "id": "kiem-tra-don",
+              "label": "Tự mở ứng dụng mua hàng để tra mã đơn.",
+              "outcome": "Đơn hàng vẫn hiển thị đang vận chuyển. Bạn chưa cung cấp gì cho người gửi email.",
+              "lesson": "Dùng kênh bạn đã biết để xác minh một thông báo bất ngờ.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": "doi-chieu"
+            },
+            {
+              "id": "mo-lien-ket",
+              "label": "Mở liên kết trong email để kiểm tra.",
+              "outcome": "Trang đích hiện logo giao hàng nhưng đột ngột yêu cầu đăng nhập email.",
+              "lesson": "Một liên kết với giao diện quen thuộc vẫn có thể dẫn đến trang giả mạo.",
+              "risk": 16,
+              "costs": {
+                "confidentiality": 8,
+                "integrity": 4,
+                "availability": 0,
+                "hygiene": 16
+              },
+              "next": "trang-la"
+            },
+            {
+              "id": "chuyen-email",
+              "label": "Chuyển nguyên email cho đồng nghiệp để hỏi ý kiến.",
+              "outcome": "Đồng nghiệp nhìn thấy liên kết đáng ngờ trong thư được chuyển tiếp.",
+              "lesson": "Chuyển tiếp thư nghi vấn có thể khiến thêm người vô tình mở liên kết.",
+              "risk": 12,
+              "costs": {
+                "confidentiality": 6,
+                "integrity": 4,
+                "availability": 0,
+                "hygiene": 14
+              },
+              "next": "dong-nghiep"
+            }
+          ]
+        },
+        "doi-chieu": {
+          "title": "Đơn hàng vẫn bình thường",
+          "text": "Trong ứng dụng, người bán xác nhận không cần đổi địa chỉ. Email gốc vẫn nằm trong hộp thư.",
+          "choices": [
+            {
+              "id": "bao-cao-thu",
+              "label": "Đánh dấu lừa đảo và báo qua kênh hỗ trợ.",
+              "outcome": "Email được chặn ở hộp thư của bạn và đội hỗ trợ có dấu hiệu để đối chiếu.",
+              "lesson": "Xác minh rồi báo cáo giúp bảo vệ cả những người có thể nhận thư tương tự.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "chi-xoa",
+              "label": "Xóa email sau khi đối chiếu.",
+              "outcome": "Bạn tránh được thư giả, nhưng hệ thống chưa có thêm tín hiệu từ lần gặp này.",
+              "lesson": "Nếu có nút báo cáo lừa đảo, hãy dùng trước khi xóa thư.",
+              "risk": 4,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 8
+              },
+              "next": null
+            }
+          ]
+        },
+        "trang-la": {
+          "title": "Màn hình đăng nhập lạ",
+          "text": "Tên miền khác với ứng dụng bạn thường dùng. Trang vẫn đang chờ bạn nhập thông tin.",
+          "choices": [
+            {
+              "id": "dong-va-bao",
+              "label": "Đóng trang, báo cáo email và kiểm tra tài khoản qua ứng dụng.",
+              "outcome": "Bạn dừng lại trước khi gửi thông tin đăng nhập.",
+              "lesson": "Chỉ tiếp tục kiểm tra tài khoản từ trang hoặc ứng dụng chính thức.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "nhap-thong-tin",
+              "label": "Nhập thông tin vì nghĩ trang có logo là đáng tin.",
+              "outcome": "Thông tin đăng nhập có thể đã bị lộ. Tài khoản xuất hiện thông báo đăng nhập lạ.",
+              "lesson": "Logo là hình ảnh có thể sao chép. Xác minh địa chỉ và nguồn yêu cầu trước khi điền.",
+              "risk": 43,
+              "costs": {
+                "confidentiality": 45,
+                "integrity": 20,
+                "availability": 12,
+                "hygiene": 25
+              },
+              "next": "khoi-phuc"
+            }
+          ]
+        },
+        "dong-nghiep": {
+          "title": "Đồng nghiệp chuẩn bị bấm",
+          "text": "Đồng nghiệp hỏi bạn xác nhận thư có đáng tin không.",
+          "choices": [
+            {
+              "id": "canh-bao-dong-nghiep",
+              "label": "Nhờ họ không mở thư rồi cùng báo cáo qua kênh nội bộ.",
+              "outcome": "Đồng nghiệp tránh được liên kết và đội hỗ trợ nhận báo cáo.",
+              "lesson": "Khi cần nhờ trợ giúp, gửi ảnh chụp đã che thông tin hoặc báo qua công cụ chính thức.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "nho-kiem-tra-link",
+              "label": "Nhờ họ mở liên kết thử.",
+              "outcome": "Một người nữa bị dẫn tới trang yêu cầu đăng nhập. Sự cố cần được báo cáo ngay.",
+              "lesson": "Đừng dùng người khác để thử một liên kết đáng ngờ.",
+              "risk": 29,
+              "costs": {
+                "confidentiality": 20,
+                "integrity": 12,
+                "availability": 8,
+                "hygiene": 20
+              },
+              "next": "khoi-phuc"
+            }
+          ]
+        },
+        "khoi-phuc": {
+          "title": "Bảo vệ tài khoản",
+          "text": "Thông báo bất thường đã xuất hiện. Bạn có thể chủ động ngăn sự cố lan rộng.",
+          "choices": [
+            {
+              "id": "xu-ly-tai-khoan",
+              "label": "Báo cho IT, đổi mật khẩu từ kênh chính thức và đăng xuất phiên lạ.",
+              "outcome": "Các phiên truy cập đáng ngờ bị thu hồi và đội IT có thể hỗ trợ tiếp.",
+              "lesson": "Xử lý sớm giúp hạn chế thiệt hại sau khi thông tin đăng nhập bị lộ.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "cho-qua-thong-bao",
+              "label": "Bỏ qua thông báo và quay lại làm việc.",
+              "outcome": "Phiên lạ chưa bị thu hồi. Tài khoản có thể tiếp tục bị sử dụng ngoài ý muốn.",
+              "lesson": "Đừng chờ thêm dấu hiệu nếu đã có thông báo đăng nhập lạ sau khi điền thông tin.",
+              "risk": 25,
+              "costs": {
+                "confidentiality": 22,
+                "integrity": 20,
+                "availability": 16,
+                "hygiene": 14
+              },
+              "next": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "code": "tai-khoan-xac-thuc",
+      "title": "Tài khoản & xác thực",
+      "theme": "Mật khẩu rò rỉ, bảo vệ tài khoản và MFA",
+      "intro": "Dịch vụ bạn từng dùng báo xảy ra rò rỉ. Bạn không nhớ mình đã dùng mật khẩu đó ở đâu khác.",
+      "start": "canh-bao",
+      "nodes": {
+        "canh-bao": {
+          "title": "Thông báo rò mật khẩu",
+          "text": "Bạn cần kiểm tra tài khoản trước khi đăng nhập vào hệ thống làm việc.",
+          "choices": [
+            {
+              "id": "kiem-tra-tu-kenh-chinh",
+              "label": "Mở trang tài khoản đã lưu và kiểm tra cảnh báo.",
+              "outcome": "Bạn xác nhận được sự cố mà không cần đi qua liên kết trong thông báo.",
+              "lesson": "Đối chiếu cảnh báo bảo mật qua kênh chính thức trước khi thao tác.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": "mat-khau"
+            },
+            {
+              "id": "doi-nhe",
+              "label": "Đổi một ký tự trong mật khẩu cũ để dễ nhớ.",
+              "outcome": "Tài khoản chấp nhận mật khẩu mới, nhưng nhiều tài khoản vẫn dùng biến thể gần giống.",
+              "lesson": "Thay đổi nhỏ không giải quyết được rủi ro do dùng lại mật khẩu.",
+              "risk": 16,
+              "costs": {
+                "confidentiality": 18,
+                "integrity": 8,
+                "availability": 0,
+                "hygiene": 16
+              },
+              "next": "tai-su-dung"
+            },
+            {
+              "id": "hoi-qua-chat",
+              "label": "Trả lời tin nhắn từ người tự xưng là hỗ trợ tài khoản.",
+              "outcome": "Người đó yêu cầu gửi mã OTP để xác minh rằng bạn là chủ tài khoản.",
+              "lesson": "Tự xưng là hỗ trợ không chứng minh danh tính hay quyền tiếp cận mã xác thực.",
+              "risk": 10,
+              "costs": {
+                "confidentiality": 10,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 12
+              },
+              "next": "ma-otp"
+            }
+          ]
+        },
+        "mat-khau": {
+          "title": "Tăng lớp bảo vệ",
+          "text": "Tài khoản công việc đang dùng mật khẩu cũ và có hỗ trợ xác thực nhiều lớp.",
+          "choices": [
+            {
+              "id": "mat-khau-rieng-mfa",
+              "label": "Dùng mật khẩu riêng mạnh và bật MFA.",
+              "outcome": "Tài khoản có mật khẩu khác biệt và thêm một lớp xác thực khi đăng nhập.",
+              "lesson": "Dùng mật khẩu độc nhất cho mỗi tài khoản giúp sự cố ở một dịch vụ khó lan sang dịch vụ khác.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "doi-rieng-chua-mfa",
+              "label": "Đổi sang mật khẩu riêng, để sau mới bật MFA.",
+              "outcome": "Mật khẩu mới giảm rủi ro dùng lại, nhưng chưa có lớp xác thực bổ sung.",
+              "lesson": "Sau khi đổi mật khẩu, bật MFA khi dịch vụ hỗ trợ.",
+              "risk": 5,
+              "costs": {
+                "confidentiality": 6,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 8
+              },
+              "next": null
+            }
+          ]
+        },
+        "tai-su-dung": {
+          "title": "Mật khẩu trùng ở dịch vụ khác",
+          "text": "Trình quản lý mật khẩu chỉ ra hai tài khoản khác đang dùng cùng một mật khẩu đã rò rỉ.",
+          "choices": [
+            {
+              "id": "doi-tung-noi",
+              "label": "Đổi cả hai sang mật khẩu riêng và bật MFA nếu có.",
+              "outcome": "Bạn đã chặn đường lan sang hai tài khoản còn lại và tránh dùng lại mật khẩu cũ.",
+              "lesson": "Kiểm tra mọi nơi đã dùng mật khẩu bị lộ, ưu tiên email và tài khoản công việc.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "bo-qua-tai-khoan-khac",
+              "label": "Chỉ đổi ở dịch vụ gửi cảnh báo.",
+              "outcome": "Một tài khoản khác gửi cảnh báo có nỗ lực đăng nhập bất thường.",
+              "lesson": "Sự cố vẫn có thể lan sang các tài khoản dùng chung mật khẩu.",
+              "risk": 40,
+              "costs": {
+                "confidentiality": 40,
+                "integrity": 12,
+                "availability": 8,
+                "hygiene": 20
+              },
+              "next": "xa-hoi"
+            }
+          ]
+        },
+        "ma-otp": {
+          "title": "Yêu cầu cung cấp OTP",
+          "text": "Tin nhắn nhấn mạnh rằng mã sẽ hết hạn sau một phút.",
+          "choices": [
+            {
+              "id": "khong-chia-se-otp",
+              "label": "Dừng chat và mở kênh hỗ trợ chính thức.",
+              "outcome": "Bạn giữ được mã xác thực và xác minh được người nhắn không thuộc đội hỗ trợ.",
+              "lesson": "Chỉ nhập OTP vào luồng xác thực do bạn chủ động thực hiện.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "dua-otp",
+              "label": "Gửi mã để được hỗ trợ nhanh.",
+              "outcome": "Tài khoản hiện một phiên chưa nhận diện. Mã vừa gửi có thể đã bị sử dụng.",
+              "lesson": "OTP xác minh quyền truy cập. Giao mã cho người khác có thể làm mất lớp bảo vệ này.",
+              "risk": 44,
+              "costs": {
+                "confidentiality": 48,
+                "integrity": 22,
+                "availability": 14,
+                "hygiene": 25
+              },
+              "next": "xa-hoi"
+            }
+          ]
+        },
+        "xa-hoi": {
+          "title": "Phiên truy cập không nhận diện",
+          "text": "Bạn vẫn còn quyền truy cập tài khoản và có thể mở phần quản lý phiên.",
+          "choices": [
+            {
+              "id": "thu-hoi-phien",
+              "label": "Thu hồi phiên không nhận diện, đổi mật khẩu và báo hỗ trợ.",
+              "outcome": "Phiên lạ bị chặn và tài khoản được đưa về trạng thái an toàn hơn.",
+              "lesson": "Xem và thu hồi các phiên cũ khi nghi ngờ tài khoản đã bị dùng trái phép.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "chi-doi-thong-bao",
+              "label": "Tắt thông báo để tránh bị gián đoạn.",
+              "outcome": "Thông báo biến mất nhưng phiên lạ vẫn tồn tại, khiến rủi ro kéo dài.",
+              "lesson": "Điều chỉnh thông báo không chấm dứt phiên truy cập trái phép.",
+              "risk": 24,
+              "costs": {
+                "confidentiality": 20,
+                "integrity": 18,
+                "availability": 12,
+                "hygiene": 16
+              },
+              "next": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "code": "thiet-bi-mang",
+      "title": "Thiết bị & kết nối",
+      "theme": "Wi-Fi công cộng, USB lạ và cập nhật",
+      "intro": "Bạn đang ở quán cà phê và cần gửi một tệp công việc trước giờ họp.",
+      "start": "tai-quan",
+      "nodes": {
+        "tai-quan": {
+          "title": "Chọn cách kết nối",
+          "text": "Điện thoại còn dữ liệu. Quán có Wi-Fi công cộng và quầy lễ tân cũng cho mượn USB.",
+          "choices": [
+            {
+              "id": "dung-diem-phat",
+              "label": "Dùng điểm phát sóng cá nhân.",
+              "outcome": "Máy tính kết nối qua điểm phát do bạn kiểm soát.",
+              "lesson": "Khi làm việc nhạy cảm ngoài văn phòng, ưu tiên kết nối đáng tin cậy.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": "cap-nhat"
+            },
+            {
+              "id": "wifi-cong-cong",
+              "label": "Dùng Wi-Fi công cộng vì tiện hơn.",
+              "outcome": "Mạng hiển thị một trang đăng nhập lạ yêu cầu mật khẩu công việc.",
+              "lesson": "Wi-Fi công cộng chỉ nên dùng với các thao tác phù hợp chính sách và được bảo vệ.",
+              "risk": 13,
+              "costs": {
+                "confidentiality": 10,
+                "integrity": 3,
+                "availability": 0,
+                "hygiene": 13
+              },
+              "next": "cong-xac-thuc"
+            },
+            {
+              "id": "muon-usb",
+              "label": "Cắm USB mượn ở quầy để chuyển tạm tệp.",
+              "outcome": "Hệ thống báo thiết bị chưa được tổ chức xác minh.",
+              "lesson": "Thiết bị lưu trữ không rõ nguồn có thể gây rủi ro cho máy và dữ liệu.",
+              "risk": 24,
+              "costs": {
+                "confidentiality": 13,
+                "integrity": 24,
+                "availability": 12,
+                "hygiene": 20
+              },
+              "next": "usb-la"
+            }
+          ]
+        },
+        "cap-nhat": {
+          "title": "Thông báo cập nhật",
+          "text": "Máy báo có bản cập nhật bảo mật từ công cụ quản lý chính thức. Bạn còn đủ thời gian trước cuộc họp.",
+          "choices": [
+            {
+              "id": "cap-nhat-chinh-thuc",
+              "label": "Lưu công việc rồi cập nhật bằng công cụ chính thức.",
+              "outcome": "Máy hoạt động trở lại với bản sửa bảo mật đã cài đặt.",
+              "lesson": "Bản cập nhật bảo mật nên được cài từ nguồn quản lý hoặc nguồn chính thức.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "lap-lich-cap-nhat",
+              "label": "Đặt lịch cập nhật sau cuộc họp và tiếp tục trên kết nối cá nhân.",
+              "outcome": "Bạn gửi tệp an toàn, còn bản cập nhật đã có thời hạn thực hiện.",
+              "lesson": "Nếu cần trì hoãn, chọn một thời điểm cụ thể để tránh quên bản cập nhật.",
+              "risk": 3,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 3,
+                "availability": 2,
+                "hygiene": 4
+              },
+              "next": null
+            }
+          ]
+        },
+        "cong-xac-thuc": {
+          "title": "Yêu cầu tài khoản ở cổng Wi-Fi",
+          "text": "Trang dùng logo công ty, nhưng nhân viên quán nói Wi-Fi chỉ cần mật khẩu của quán.",
+          "choices": [
+            {
+              "id": "bo-wifi",
+              "label": "Ngắt Wi-Fi và chuyển sang dữ liệu di động.",
+              "outcome": "Bạn chưa đưa thông tin công việc lên cổng đăng nhập lạ.",
+              "lesson": "Cổng truy cập mạng không phải nơi nhập thông tin đăng nhập công việc.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "nhap-mat-khau-cong-viec",
+              "label": "Nhập mật khẩu công việc để mở khóa mạng.",
+              "outcome": "Mật khẩu có thể đã bị gửi cho một hệ thống lạ. Bạn cần cảnh báo đội IT.",
+              "lesson": "Khi đã nhập thông tin trên trang nghi vấn, xử lý như một khả năng lộ tài khoản.",
+              "risk": 37,
+              "costs": {
+                "confidentiality": 42,
+                "integrity": 14,
+                "availability": 8,
+                "hygiene": 22
+              },
+              "next": "co-lap"
+            }
+          ]
+        },
+        "usb-la": {
+          "title": "Cảnh báo khi mở thiết bị",
+          "text": "Một tệp trên USB yêu cầu mở bằng ứng dụng không rõ nguồn gốc.",
+          "choices": [
+            {
+              "id": "rut-va-bao-usb",
+              "label": "Dừng mở tệp và báo sự cố theo hướng dẫn IT.",
+              "outcome": "Đội IT ghi nhận cảnh báo. Bạn chọn kênh trao đổi tệp được tổ chức phê duyệt.",
+              "lesson": "Đừng tiếp tục thử tệp lạ khi máy hoặc quy định đang cảnh báo.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "tiep-tuc-ung-dung-la",
+              "label": "Mở tệp bằng ứng dụng được đề xuất để thử.",
+              "outcome": "Máy bắt đầu hoạt động bất thường và việc gửi tệp bị gián đoạn.",
+              "lesson": "Tệp và ứng dụng không được xác minh có thể ảnh hưởng tính toàn vẹn và khả dụng của máy.",
+              "risk": 36,
+              "costs": {
+                "confidentiality": 12,
+                "integrity": 38,
+                "availability": 34,
+                "hygiene": 22
+              },
+              "next": "co-lap"
+            }
+          ]
+        },
+        "co-lap": {
+          "title": "Hạn chế sự cố thiết bị",
+          "text": "Bạn còn điện thoại để liên hệ đội IT và có thể dừng sử dụng máy tính.",
+          "choices": [
+            {
+              "id": "ngat-va-lien-he",
+              "label": "Ngắt kết nối máy bị nghi ngờ và liên hệ IT bằng điện thoại.",
+              "outcome": "Thiết bị được hạn chế kết nối trong lúc đội IT hướng dẫn xử lý.",
+              "lesson": "Cô lập sớm theo quy trình giúp giảm khả năng phát tán hoặc mất dữ liệu.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "giu-nguyen-ket-noi",
+              "label": "Giữ nguyên kết nối và tiếp tục gửi tệp.",
+              "outcome": "Máy vẫn trao đổi dữ liệu trong khi tình trạng chưa được xác minh.",
+              "lesson": "Ưu tiên xử lý theo quy trình trước khi tiếp tục dùng thiết bị có dấu hiệu bất thường.",
+              "risk": 23,
+              "costs": {
+                "confidentiality": 14,
+                "integrity": 20,
+                "availability": 20,
+                "hygiene": 14
+              },
+              "next": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "code": "du-lieu-rieng-tu",
+      "title": "Dữ liệu & quyền riêng tư",
+      "theme": "Chia sẻ có kiểm soát, dữ liệu cá nhân và sao lưu",
+      "intro": "Bạn cần gửi thống kê cho nhóm đối tác. Bảng nguồn có cả số điện thoại và email cá nhân.",
+      "start": "bang-nguon",
+      "nodes": {
+        "bang-nguon": {
+          "title": "Chuẩn bị bản tổng hợp",
+          "text": "Đối tác chỉ cần số lượng và xu hướng theo tuần.",
+          "choices": [
+            {
+              "id": "rut-gon-du-lieu",
+              "label": "Tạo bản tổng hợp đã bỏ thông tin nhận dạng.",
+              "outcome": "Tệp mới chứa các con số cần thiết và không chứa email, số điện thoại cá nhân.",
+              "lesson": "Chỉ thu thập hoặc chia sẻ dữ liệu cần cho mục đích đã thống nhất.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": "quyen-truy-cap"
+            },
+            {
+              "id": "chia-se-toan-bo",
+              "label": "Gửi bảng nguồn bằng liên kết công khai.",
+              "outcome": "Liên kết đã được gửi. Bảng nguồn còn thông tin mà đối tác không cần.",
+              "lesson": "Liên kết công khai có thể được chuyển tiếp ngoài phạm vi dự kiến.",
+              "risk": 33,
+              "costs": {
+                "confidentiality": 40,
+                "integrity": 10,
+                "availability": 0,
+                "hygiene": 19
+              },
+              "next": "lo-lien-ket"
+            },
+            {
+              "id": "dua-len-cong-cu-la",
+              "label": "Dán bảng nguồn vào công cụ trực tuyến chưa được phê duyệt.",
+              "outcome": "Công cụ yêu cầu lưu đầu vào để tạo bản tổng hợp.",
+              "lesson": "Thông tin cá nhân và nội bộ chỉ nên được xử lý bằng công cụ được tổ chức cho phép.",
+              "risk": 26,
+              "costs": {
+                "confidentiality": 33,
+                "integrity": 10,
+                "availability": 0,
+                "hygiene": 18
+              },
+              "next": "cong-cu"
+            }
+          ]
+        },
+        "quyen-truy-cap": {
+          "title": "Thiết lập quyền chia sẻ",
+          "text": "Đối tác chỉ cần xem bản tổng hợp trong một tuần.",
+          "choices": [
+            {
+              "id": "chi-xem-co-han",
+              "label": "Giới hạn người xem cụ thể, chỉ cấp quyền xem và đặt hạn.",
+              "outcome": "Người nhận có quyền vừa đủ và liên kết sẽ hết hạn theo lịch.",
+              "lesson": "Cấp quyền tối thiểu và đặt thời hạn cho dữ liệu cần chia sẻ.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "cho-moi-nguoi-sua",
+              "label": "Cho bất kỳ ai có liên kết quyền sửa.",
+              "outcome": "Bản tổng hợp có thể bị sửa bởi người ngoài nhóm.",
+              "lesson": "Quyền sửa không phù hợp có thể làm mất tính toàn vẹn của số liệu.",
+              "risk": 19,
+              "costs": {
+                "confidentiality": 8,
+                "integrity": 28,
+                "availability": 7,
+                "hygiene": 14
+              },
+              "next": "khac-phuc"
+            }
+          ]
+        },
+        "lo-lien-ket": {
+          "title": "Liên kết có thể bị chuyển tiếp",
+          "text": "Bạn vừa phát hiện người nhận ban đầu đã gửi liên kết tiếp cho một nhóm khác.",
+          "choices": [
+            {
+              "id": "thu-hoi-lien-ket",
+              "label": "Vô hiệu hóa liên kết, báo sự cố và gửi bản đã lược dữ liệu.",
+              "outcome": "Quyền truy cập công khai dừng lại. Đội phụ trách có thể đánh giá phạm vi ảnh hưởng.",
+              "lesson": "Ngừng chia sẻ ngay khi phát hiện sai phạm vi và báo theo quy trình.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "doi-ten-tai-lieu",
+              "label": "Đổi tên tài liệu rồi giữ nguyên liên kết.",
+              "outcome": "Tên mới xuất hiện, nhưng quyền truy cập công khai vẫn còn.",
+              "lesson": "Đổi tên tài liệu không thay đổi quyền truy cập của người giữ liên kết.",
+              "risk": 28,
+              "costs": {
+                "confidentiality": 27,
+                "integrity": 12,
+                "availability": 4,
+                "hygiene": 16
+              },
+              "next": "khac-phuc"
+            }
+          ]
+        },
+        "cong-cu": {
+          "title": "Yêu cầu giữ bản sao",
+          "text": "Bạn có thể dừng trước khi xác nhận hoặc tiếp tục cho phép lưu bảng nguồn.",
+          "choices": [
+            {
+              "id": "dung-va-dung-ban-toi-thieu",
+              "label": "Hủy, báo nếu đã gửi dữ liệu và dùng công cụ cho phép.",
+              "outcome": "Bạn tránh chia sẻ thêm và có thể xử lý phần dữ liệu đã gửi theo quy định.",
+              "lesson": "Ẩn định danh rồi dùng công cụ được phê duyệt cho đúng loại dữ liệu.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "dong-y-luu-du-lieu",
+              "label": "Cho công cụ lưu bảng vì bản tổng hợp cần gấp.",
+              "outcome": "Nhà cung cấp có một bản sao dữ liệu nhận dạng ngoài phạm vi đã phê duyệt.",
+              "lesson": "Một khi dữ liệu được sao chép ra ngoài, xóa bản gốc không tự thu hồi bản sao.",
+              "risk": 33,
+              "costs": {
+                "confidentiality": 34,
+                "integrity": 14,
+                "availability": 0,
+                "hygiene": 20
+              },
+              "next": "khac-phuc"
+            }
+          ]
+        },
+        "khac-phuc": {
+          "title": "Khôi phục và báo cáo",
+          "text": "Bạn tìm thấy một bản sao lưu được quản lý và kênh báo cáo chính thức.",
+          "choices": [
+            {
+              "id": "dung-ban-sao-an-toan",
+              "label": "Giữ bằng chứng cần thiết và khôi phục bản tin cậy theo hướng dẫn.",
+              "outcome": "Nhóm có bản dữ liệu chính xác phục vụ công việc và thông tin cần cho việc xử lý sự cố.",
+              "lesson": "Sao lưu đáng tin và lưu vết phù hợp hỗ trợ cả khôi phục lẫn rà soát.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "xoa-tat-ca-ban-sao",
+              "label": "Xóa cả bản làm việc lẫn bản sao lưu.",
+              "outcome": "Nhóm mất bản phục hồi. Việc điều tra và tiếp tục công việc bị chậm.",
+              "lesson": "Làm theo quy trình bảo toàn bằng chứng và khôi phục trước khi xóa dữ liệu liên quan.",
+              "risk": 24,
+              "costs": {
+                "confidentiality": 5,
+                "integrity": 23,
+                "availability": 34,
+                "hygiene": 15
+              },
+              "next": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "code": "lam-viec-an-toan",
+      "title": "Làm việc an toàn",
+      "theme": "Social engineering và phản ứng sự cố",
+      "intro": "Giữa giờ bận, một người tự xưng là IT gọi đến, nói thiết bị cần được kiểm tra khẩn.",
+      "start": "cuoc-goi",
+      "nodes": {
+        "cuoc-goi": {
+          "title": "Yêu cầu hỗ trợ khẩn",
+          "text": "Người gọi muốn bạn chấp thuận một yêu cầu truy cập mà bạn không khởi tạo.",
+          "choices": [
+            {
+              "id": "goi-lai-qua-danh-ba",
+              "label": "Dừng cuộc gọi và gọi lại số IT trong danh bạ nội bộ.",
+              "outcome": "IT xác nhận không có yêu cầu hỗ trợ đang mở cho thiết bị của bạn.",
+              "lesson": "Xác minh qua kênh độc lập, kể cả khi người gọi biết tên hay chức vụ.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": "yeu-cau-chinh-thuc"
+            },
+            {
+              "id": "chap-thuan-yeu-cau",
+              "label": "Chấp thuận vì người gọi tự xưng là IT.",
+              "outcome": "Một kết nối mà bạn không nhận diện xuất hiện trên thiết bị.",
+              "lesson": "Chỉ chấp thuận truy cập khi đã xác nhận đúng người và đúng yêu cầu hỗ trợ.",
+              "risk": 34,
+              "costs": {
+                "confidentiality": 24,
+                "integrity": 30,
+                "availability": 20,
+                "hygiene": 20
+              },
+              "next": "ket-noi-la"
+            },
+            {
+              "id": "tu-choi-khong-bao",
+              "label": "Từ chối rồi bỏ qua vì bạn chưa mất gì.",
+              "outcome": "Bạn tránh kết nối lạ, nhưng đồng nghiệp cho biết họ cũng vừa nhận cuộc gọi tương tự.",
+              "lesson": "Dấu hiệu nhắm vào nhiều người nên được báo để tổ chức cảnh báo sớm.",
+              "risk": 8,
+              "costs": {
+                "confidentiality": 2,
+                "integrity": 6,
+                "availability": 0,
+                "hygiene": 11
+              },
+              "next": "dong-doi"
+            }
+          ]
+        },
+        "yeu-cau-chinh-thuc": {
+          "title": "IT xác minh sự việc",
+          "text": "Đội IT nhờ bạn cung cấp thời điểm và thông tin người gọi để cảnh báo nội bộ.",
+          "choices": [
+            {
+              "id": "bao-cao-co-thong-tin",
+              "label": "Gửi thời điểm, số gọi và nội dung yêu cầu qua kênh báo sự cố.",
+              "outcome": "IT có thông tin đủ để nhận diện mẫu tương tự và cảnh báo đồng nghiệp.",
+              "lesson": "Ghi nhận dấu hiệu cần thiết và gửi chúng qua đúng kênh của tổ chức.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "chi-huy-cuoc-goi",
+              "label": "Kết thúc mà chưa gửi lại thông tin.",
+              "outcome": "Bạn vẫn an toàn, nhưng đội IT ít dữ kiện hơn để liên hệ các báo cáo khác.",
+              "lesson": "Một báo cáo ngắn có thể giúp phát hiện sớm nỗ lực lừa đảo diện rộng.",
+              "risk": 5,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 3,
+                "availability": 0,
+                "hygiene": 8
+              },
+              "next": null
+            }
+          ]
+        },
+        "ket-noi-la": {
+          "title": "Thiết bị có hoạt động bất thường",
+          "text": "Con trỏ di chuyển ngoài dự kiến. Bạn có điện thoại khác để liên hệ IT.",
+          "choices": [
+            {
+              "id": "co-lap-bao-it",
+              "label": "Dừng sử dụng, ngắt mạng và gọi IT từ điện thoại.",
+              "outcome": "Bạn hạn chế phiên lạ và giao việc xử lý thiết bị cho người phụ trách.",
+              "lesson": "Cô lập thiết bị và dùng kênh khác để báo hướng dẫn xử lý.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "de-qua-trinh-tiep-tuc",
+              "label": "Để người gọi làm tiếp vì sợ gián đoạn công việc.",
+              "outcome": "Tài liệu công việc có thể bị truy cập và phiên vẫn hoạt động.",
+              "lesson": "Gián đoạn ngắn để cô lập thường dễ xử lý hơn để sự cố kéo dài.",
+              "risk": 36,
+              "costs": {
+                "confidentiality": 34,
+                "integrity": 23,
+                "availability": 24,
+                "hygiene": 18
+              },
+              "next": "xu-ly-sau"
+            }
+          ]
+        },
+        "dong-doi": {
+          "title": "Đồng nghiệp nhận yêu cầu tương tự",
+          "text": "Đồng nghiệp chưa chấp thuận và hỏi nên xử lý thế nào.",
+          "choices": [
+            {
+              "id": "canh-bao-va-gui-it",
+              "label": "Nhắc họ dừng, xác minh qua danh bạ và báo kênh chung của IT.",
+              "outcome": "Cả hai tránh được yêu cầu giả và đội bảo mật có tín hiệu từ nhiều người.",
+              "lesson": "Báo sự cố có ích ngay cả khi bạn đã kịp từ chối.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "chuyen-cho-nguoi-ngoai",
+              "label": "Gửi thông tin liên hệ nội bộ cho người gọi để họ tự hỏi.",
+              "outcome": "Người chưa xác minh có thêm đầu mối để tiếp tục gọi trong tổ chức.",
+              "lesson": "Giữ thông tin nhân sự trong đúng phạm vi chia sẻ và chuyển sự cố cho IT.",
+              "risk": 32,
+              "costs": {
+                "confidentiality": 29,
+                "integrity": 10,
+                "availability": 4,
+                "hygiene": 18
+              },
+              "next": "xu-ly-sau"
+            }
+          ]
+        },
+        "xu-ly-sau": {
+          "title": "Bảo toàn thông tin sự cố",
+          "text": "Quản lý hỏi bạn có thể cung cấp thời điểm, dấu hiệu và tình trạng hiện tại không.",
+          "choices": [
+            {
+              "id": "giu-bang-chung",
+              "label": "Ghi lại dấu hiệu theo quy định rồi phối hợp với đội xử lý.",
+              "outcome": "Đội xử lý có dữ kiện để đánh giá phạm vi và lên kế hoạch khôi phục.",
+              "lesson": "Báo sớm, ghi các mốc và giữ bằng chứng theo chính sách an toàn.",
+              "risk": 0,
+              "costs": {
+                "confidentiality": 0,
+                "integrity": 0,
+                "availability": 0,
+                "hygiene": 0
+              },
+              "next": null
+            },
+            {
+              "id": "tu-xoa-dau-vet",
+              "label": "Tự xóa các dấu hiệu và nhật ký vì muốn dọn nhanh.",
+              "outcome": "Thông tin điều tra bị mất và việc khôi phục đúng cách chậm hơn.",
+              "lesson": "Không tự xóa dữ liệu liên quan sự cố khi chưa có hướng dẫn xử lý.",
+              "risk": 19,
+              "costs": {
+                "confidentiality": 5,
+                "integrity": 24,
+                "availability": 23,
+                "hygiene": 14
+              },
+              "next": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

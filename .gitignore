@@ -1,0 +1,12 @@
+.env
+.env.*
+*.sql
+.gemini/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.DS_Store
+Thumbs.db

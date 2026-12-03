@@ -1,0 +1,205 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8ec">
+  <meta name="description" content="CyberSafe Chibi – học an toàn thông tin qua những chiến dịch trắc nghiệm vui nhộn.">
+  <title>CyberSafe Chibi — Học an toàn, chơi thông minh</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/nunito-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/static/style.css?v=20261203-21">
+  <link rel="stylesheet" href="/static/typography.css">
+  <link rel="stylesheet" href="/static/campaign-home.css?v=20261203-21">
+  <script>
+    (function () {
+      try {
+        var token = window.localStorage.getItem('cybersafe_token') || '';
+        if (!token) {
+          document.documentElement.dataset.authState = 'guest';
+          return;
+        }
+        var parts = token.split('.');
+        if (parts.length === 3) {
+          var payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+          if (payload && payload.exp && payload.exp * 1000 <= Date.now()) {
+            window.localStorage.removeItem('cybersafe_token');
+            window.localStorage.removeItem('cybersafe_user');
+            document.documentElement.dataset.authState = 'guest';
+            return;
+          }
+        }
+        var cachedUser = window.localStorage.getItem('cybersafe_user');
+        document.documentElement.dataset.authState = cachedUser ? 'authenticated' : 'verifying';
+      } catch (e) {
+        document.documentElement.dataset.authState = 'guest';
+      }
+    })();
+  </script>
+  <script src="/static/app.js?v=20261203-21" defer></script>
+</head>
+<body>
+  <div class="page-backdrop" aria-hidden="true"><span class="spark s1">✦</span><span class="spark s2">✳</span><span class="spark s3">✦</span><span class="dotfield"></span></div>
+  <section id="auth-view" class="auth-layout hidden">
+    <div class="auth-left">
+      <a class="brand brand-large" href="#home" data-action="back-home"><span class="brand-mark">CS</span><span>CyberSafe<span class="brand-chibi">Chibi</span></span></a>
+      <div class="auth-copy">
+        <p class="eyebrow">HỌC MÀ CHƠI · CHƠI MÀ NHỚ</p>
+        <h1>Trở thành người<br><em>dùng mạng thông thái.</em></h1>
+        <p class="muted-copy">Mỗi lựa chọn nhỏ tạo nên một thói quen số an toàn hơn. Cùng các bạn Chibi khám phá nhé!</p>
+      </div>
+      <div class="auth-mascot-stage">
+        <div class="speech-bubble">Chào bạn!<br>Vào chơi thôi ✨</div>
+        <div class="stickman stickman-big happy" aria-label="Chibi vui vẻ">
+          <svg viewBox="0 0 150 190" role="img"><circle class="head" cx="75" cy="37" r="23"/><path class="line" d="M75 61 L75 122 M75 76 L35 103 M75 76 L114 96 M75 122 L44 170 M75 122 L108 169"/><path class="face" d="M65 35 q4 5 8 0 M82 35 q4 5 8 0 M68 47 q7 8 15 0"/><path class="accent-line" d="M35 103 l-9 -7 M114 96 l9 -8"/></svg>
+        </div>
+        <div class="mini-mascot mini-one">♡</div><div class="mini-mascot mini-two">✦</div>
+        <div class="auth-ground"></div>
+      </div>
+      <div class="auth-footnote"><span class="tiny-star">✳</span> 5 chiến dịch · 50 câu hỏi · Kiến thức thực tế</div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-card-top"><span class="pill pill-mint">BẮT ĐẦU HÀNH TRÌNH</span><span class="auth-spark">✦</span></div>
+        <h2 id="auth-heading">Mừng bạn quay lại!</h2>
+        <p id="auth-subtitle" class="soft-text">Đăng nhập để tiếp tục hành trình an toàn số.</p>
+        <p id="auth-script-required" class="soft-text">Để dùng biểu mẫu, hãy bật JavaScript hoặc tải lại trang.</p>
+        <div class="auth-tabs"><button class="auth-tab active" data-auth-mode="login" disabled>Đăng nhập</button><button class="auth-tab" data-auth-mode="register" disabled>Đăng ký</button></div>
+        <form id="login-form" class="auth-form" method="post" action="/api/auth/login">
+          <label>Email<input name="email" type="email" autocomplete="username" placeholder="ban@email.com" required disabled></label>
+          <div class="auth-password">
+            <label for="login-password">Mật khẩu</label>
+            <div class="password-field">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required disabled>
+              <button type="button" class="password-toggle" data-action="toggle-password" aria-controls="login-password" aria-label="Hiện mật khẩu" disabled>Hiện</button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-wide" type="submit" disabled>Vào thế giới CyberSafe <span>→</span></button>
+        </form>
+        <form id="register-form" class="auth-form hidden" method="post" action="/api/auth/register">
+          <label>Tên hiển thị<input name="display_name" type="text" minlength="2" maxlength="80" placeholder="Tên của bạn" required disabled></label>
+          <label>Email<input name="email" type="email" autocomplete="email" placeholder="ban@email.com" required disabled></label>
+          <div class="auth-password">
+            <label for="register-password">Mật khẩu</label>
+            <div class="password-field">
+              <input id="register-password" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự" required disabled>
+              <button type="button" class="password-toggle" data-action="toggle-password" aria-controls="register-password" aria-label="Hiện mật khẩu" disabled>Hiện</button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-wide" type="submit" disabled>Tạo tài khoản <span>→</span></button>
+        </form>
+        <p class="auth-legal">Bằng việc tiếp tục, bạn đồng ý sử dụng CyberSafe một cách văn minh và có trách nhiệm.</p>
+        <a href="#home" class="btn btn-ghost btn-small auth-back" data-action="back-home">← Về trang chủ</a>
+      </div>
+      <div class="auth-side-note"><span class="tiny-lock">▣</span> Tiến trình và kết quả được lưu theo tài khoản của bạn.</div>
+    </div>
+  </section>
+
+  <div id="app-view" class="app-view">
+    <header id="home" class="topbar">
+      <a class="brand" href="#home" data-page="home"><span class="brand-mark">CS</span><span>CyberSafe<span class="brand-chibi">Chibi</span></span></a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#home" data-page="home" class="nav-item active">Trang chủ</a>
+        <a href="#campaign-showcase" data-page="campaigns" class="nav-item">Chiến dịch</a>
+        <a href="#auth-view" data-page="leaderboard" class="nav-item">Bảng xếp hạng</a>
+        <a href="#auth-view" data-page="results" class="nav-item">Tiến bộ</a>
+        <button data-page="admin-quizzes" id="admin-quizzes-nav" class="nav-item hidden">Bộ đề chiến dịch</button>
+        <button data-page="admin-users" id="admin-users-nav" class="nav-item hidden">Quản lý Admin</button>
+        <button data-page="admin" id="admin-nav" class="nav-item hidden">Duyệt bộ đề <span id="admin-badge" class="nav-count hidden">0</span></button>
+        <button data-page="admin-feedback" id="admin-feedback-nav" class="nav-item hidden">Phản hồi</button>
+      </nav>
+      <div class="topbar-account-slot">
+        <a id="guest-login-btn" href="#auth-view" class="btn btn-primary btn-small guest-login" data-action="open-login">Đăng nhập</a>
+        <div id="auth-loading-pill" class="auth-loading-pill hidden" aria-hidden="true">
+          <span class="auth-loading-dot"></span>
+          <span>Đang đồng bộ…</span>
+        </div>
+        <div id="user-menu" class="user-menu hidden">
+          <span id="user-avatar" class="avatar" aria-hidden="true">H</span>
+          <div class="user-identity">
+            <span id="user-name" class="user-name"></span>
+            <span id="user-role" class="user-role"></span>
+          </div>
+          <button id="logout-btn" type="button" class="btn btn-primary btn-small logout-btn" aria-label="Đăng xuất">
+            <span class="logout-icon" aria-hidden="true"></span>
+            <span class="logout-label">Đăng xuất</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="page-content" class="page-content" aria-live="polite">
+      <div class="campaign-promo">
+        <section class="home-hero campaign-promo__hero" aria-labelledby="campaign-promo-title">
+          <div class="campaign-promo__hero-copy">
+            <span id="home-welcome" class="campaign-promo__welcome">✦ CHÀO MỪNG BẠN</span>
+            <h1 id="campaign-promo-title">Luyện kỹ năng số.<br><span>Bảo vệ chính mình.</span></h1>
+            <p>Nhận diện lừa đảo, giữ an toàn cho tài khoản và xử lý sự cố qua 5 chiến dịch tình huống cùng Chibi.</p>
+            <div class="campaign-promo__hero-actions">
+              <a href="#campaign-showcase" class="campaign-promo__hero-cta">Khám phá 5 chiến dịch <span aria-hidden="true">↓</span></a>
+              <a href="#auth-view" class="campaign-promo__hero-link" data-page="leaderboard">Bảng xếp hạng <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="campaign-promo__hero-note">50 câu hỏi tình huống · Lộ trình thay đổi theo lựa chọn</p>
+          </div>
+          <div class="campaign-promo__art" aria-hidden="true"></div>
+        </section>
+
+        <section id="campaign-showcase" class="campaign-promo__showcase" aria-labelledby="campaign-promo-list-title">
+          <div class="campaign-promo__heading">
+            <h2 id="campaign-promo-list-title">Chọn chiến dịch của bạn</h2>
+            <p>Mỗi chiến dịch có 10 câu hỏi để bạn luyện một nhóm kỹ năng.</p>
+          </div>
+          <div class="campaign-promo__grid">
+            <article class="campaign-promo__card campaign-promo__card--scams">
+              <div class="campaign-promo__card-top">
+                <span class="campaign-promo__icon" aria-hidden="true">🎣</span>
+                <span class="campaign-promo__topic">Phishing &amp; giả mạo</span>
+              </div>
+              <h3>Nhận diện lừa đảo</h3>
+              <p>Phát hiện email, đường dẫn và lời nhắn đáng ngờ trước khi kẻ gian lấy thông tin hoặc tiền.</p>
+              <a href="#auth-view" data-campaign-code="canh-giac-lua-dao" aria-label="Vào chiến dịch Nhận diện lừa đảo">Vào chiến dịch <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="campaign-promo__card campaign-promo__card--accounts">
+              <div class="campaign-promo__card-top">
+                <span class="campaign-promo__icon" aria-hidden="true">🔐</span>
+                <span class="campaign-promo__topic">Mật khẩu &amp; MFA</span>
+              </div>
+              <h3>Tài khoản &amp; xác thực</h3>
+              <p>Chọn mật khẩu mạnh, dùng xác thực nhiều lớp và kiểm soát quyền truy cập của ứng dụng.</p>
+              <a href="#auth-view" data-campaign-code="tai-khoan-xac-thuc" aria-label="Vào chiến dịch Tài khoản và xác thực">Vào chiến dịch <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="campaign-promo__card campaign-promo__card--devices">
+              <div class="campaign-promo__card-top">
+                <span class="campaign-promo__icon" aria-hidden="true">💻</span>
+                <span class="campaign-promo__topic">Wi-Fi, USB &amp; cập nhật</span>
+              </div>
+              <h3>Thiết bị &amp; kết nối</h3>
+              <p>Biết khi nào nên tránh Wi‑Fi công cộng hay USB lạ, và cách giảm nguy cơ nhiễm mã độc.</p>
+              <a href="#auth-view" data-campaign-code="thiet-bi-mang" aria-label="Vào chiến dịch Thiết bị và kết nối">Vào chiến dịch <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="campaign-promo__card campaign-promo__card--privacy">
+              <div class="campaign-promo__card-top">
+                <span class="campaign-promo__icon" aria-hidden="true">🛡️</span>
+                <span class="campaign-promo__topic">Sao lưu &amp; chia sẻ</span>
+              </div>
+              <h3>Dữ liệu &amp; quyền riêng tư</h3>
+              <p>Bảo vệ thông tin cá nhân, sao lưu đúng cách và cân nhắc dữ liệu bạn chia sẻ với các công cụ AI.</p>
+              <a href="#auth-view" data-campaign-code="du-lieu-rieng-tu" aria-label="Vào chiến dịch Dữ liệu và quyền riêng tư">Vào chiến dịch <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="campaign-promo__card campaign-promo__card--work">
+              <div class="campaign-promo__card-top">
+                <span class="campaign-promo__icon" aria-hidden="true">🚦</span>
+                <span class="campaign-promo__topic">Ứng phó sự cố</span>
+              </div>
+              <h3>Làm việc an toàn</h3>
+              <p>Luyện cách báo cáo sự cố và phản ứng bình tĩnh khi phát hiện rủi ro tại nơi làm việc.</p>
+              <a href="#auth-view" data-campaign-code="lam-viec-an-toan" aria-label="Vào chiến dịch Làm việc an toàn">Vào chiến dịch <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><span>CyberSafe Chibi <b>✳</b></span><span>Kiến thức an toàn thông tin · Phiên bản 4.2</span></footer>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>

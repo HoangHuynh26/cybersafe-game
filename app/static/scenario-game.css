@@ -1,0 +1,239 @@
+.scenario-banner {
+  padding: clamp(25px, 5vw, 56px);
+  border-radius: 25px;
+  background: linear-gradient(115deg, #143e34, #235f50);
+  color: #fffdf4;
+}
+
+.scenario-banner h1 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 50px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.scenario-banner p {
+  max-width: 63ch;
+  margin: 9px 0 0;
+  color: #dceee4;
+}
+
+.scenario-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 19px 0;
+}
+
+.scenario-tabs button {
+  min-height: 42px;
+  padding: 7px 13px;
+  border: 1px solid #d4e4d9;
+  border-radius: 11px;
+  background: #fffdf8;
+  color: #235849;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.scenario-tabs button[aria-current="page"] {
+  border-color: #337360;
+  background: #e0f0e3;
+  color: #164936;
+}
+
+.scenario-catalog-grid,
+.scenario-summary,
+.scenario-progress-grid,
+.scenario-notebook {
+  display: grid;
+  gap: 13px;
+}
+
+.scenario-catalog-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.scenario-catalog-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.scenario-catalog-card button {
+  margin-top: auto;
+}
+
+.scenario-page h2 {
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 23px);
+  line-height: 1.22;
+}
+
+.scenario-topic {
+  margin-bottom: 6px;
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.scenario-catalog-card p,
+.scenario-block p {
+  margin: 8px 0 14px;
+  font-size: 14px;
+}
+
+#scenario-stage {
+  padding: 14px;
+  scroll-margin-top: 114px;
+  border: 1px solid #d5e3d8;
+  border-radius: 20px;
+  background: #fffdf9;
+}
+
+.scenario-stage-head,
+.scenario-save-status,
+.scenario-mistake-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+#scenario-frame {
+  display: block;
+  width: 100%;
+  height: clamp(430px, 61vw, 690px);
+  margin: 10px 0;
+  border: 0;
+  border-radius: 13px;
+  background: #13372f;
+}
+
+.scenario-save-status p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.scenario-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+
+.scenario-stat,
+.scenario-block {
+  min-width: 0;
+  padding: 17px;
+}
+
+.scenario-stat span,
+.scenario-line small,
+.scenario-ranking small {
+  display: block;
+  color: #4e655b;
+  font-size: 12px;
+}
+
+.scenario-stat strong {
+  display: block;
+  color: #226454;
+  font-size: clamp(22px, 4vw, 33px);
+}
+
+.scenario-progress-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+
+.scenario-meter-row {
+  display: grid;
+  grid-template-columns: 1fr minmax(38px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.scenario-meter-row meter {
+  width: 100%;
+}
+
+.scenario-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #e8ebe2;
+  font-size: 14px;
+}
+
+.scenario-risk,
+.scenario-lesson {
+  color: #725031;
+}
+
+.scenario-risk {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.scenario-lesson {
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #faf0dc;
+}
+
+.scenario-ranking {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scenario-ranking li {
+  display: grid;
+  grid-template-columns: 33px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border-bottom: 1px solid #e8ebe2;
+  overflow-wrap: anywhere;
+}
+
+.scenario-rank {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-content: center;
+  border-radius: 9px;
+  background: #e0f0e3;
+  color: #235849;
+  font-weight: 900;
+}
+
+@media (max-width: 780px) {
+  .scenario-catalog-grid,
+  .scenario-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .scenario-progress-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 530px) {
+  .scenario-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  #scenario-stage {
+    padding: 8px;
+  }
+  #scenario-frame {
+    height: 540px;
+  }
+}
